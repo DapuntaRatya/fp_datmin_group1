@@ -38,7 +38,7 @@ def build_dataset(user: str) -> Path:
 
 def build_kernels(user: str) -> list[Path]:
     outs = []
-    for nb in sorted(ROOT.glob("S*.ipynb")):  # 00 hanya lokal: menulis data beku, /kaggle/input read-only
+    for nb in sorted(ROOT.glob("*.ipynb")):  # 00 di Kaggle hanya memverifikasi data beku
         slug = f"fp-datmin-{nb.stem.lower().replace('_', '-')}"
         out = OUT / "kernels" / slug
         shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)

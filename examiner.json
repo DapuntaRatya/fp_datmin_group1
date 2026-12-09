@@ -4,34 +4,34 @@
         "name"            : "Naufal Dariskarim",
         "username_github" : "gluttony6547",
         "username_kaggle" : "gluttony6547",
-        "scenario"        : []
+        "scenario"        : [2]
     },
     {
         "nrp"             : "5025231042",
         "name"            : "Rynofaldi Damario Dzaki",
         "username_github" : "RYDDZ2",
         "username_kaggle" : "rynofaldidamariodz",
-        "scenario"        : []
+        "scenario"        : [3]
     },
     {
         "nrp"             : "5025231187",
         "name"            : "Dapunta Adyapaksi Ratyanasja",
         "username_github" : "DapuntaRatya",
         "username_kaggle" : "dapuntaxd",
-        "scenario"        : []
+        "scenario"        : [0, 1, 6]
     },
     {
         "nrp"             : "5025231201",
         "name"            : "Fakhri Abraar Wiryadisastra",
         "username_github" : "FakhriAbraar",
         "username_kaggle" : "fakhriabraar",
-        "scenario"        : []
+        "scenario"        : [5]
     },
     {
         "nrp"             : "5025241197",
         "name"            : "Syah Amin Zikri",
         "username_github" : "Kifrx",
         "username_kaggle" : "a_zikri",
-        "scenario"        : []
+        "scenario"        : [4]
     }
 ]
