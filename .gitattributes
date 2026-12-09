@@ -1,2 +1,2 @@
-* text=auto eol=lf
-*.docx binary
+# Kaggle adalah acuan: simpan byte apa adanya (tanpa normalisasi akhir baris)
+* -text
