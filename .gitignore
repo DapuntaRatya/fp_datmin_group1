@@ -1,0 +1,17 @@
+# data mentah dan artefak yang bisa dibuat ulang
+data/raw/
+data/annotation/*.xlsx
+models/*
+!models/.gitkeep
+build/
+
+# lingkungan
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+.pytest_cache/
+kaggle.json
+
+# catatan pribadi
+docs/ide*.txt
