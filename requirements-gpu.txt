@@ -1,0 +1,4 @@
+# S3 (IndoBERT). Sudah tersedia di image Kaggle; pasang lokal hanya jika perlu.
+-r requirements.txt
+transformers>=4.40
+torch>=2.2

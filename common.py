@@ -34,6 +34,8 @@ else:
     SHARED_RESULTS_DIR = RESULTS_DIR
     RAW_CSV, SLANG_CSV = DATA_DIR / "raw" / RAW_NAME, DATA_DIR / "external" / SLANG_NAME
 CLEAN_CSV, SPLIT_CSV = DATA_DIR / "clean.csv", DATA_DIR / "split.csv"
+STEM_CACHE_CSV = DATA_DIR / "stem_cache.csv"  # kata -> kata dasar, dibuat di Tahap Bersama
+ANNOT_DIR = (KAGGLE_WORKING if ON_KAGGLE else DATA_DIR) / "annotation"  # /kaggle/input read-only
 KAGGLE_PACKAGES = {"Sastrawi": "Sastrawi", "imblearn": "imbalanced-learn", "gensim": "gensim", "lightgbm": "lightgbm"}  # modul: nama pip
 
 # ---------------------------------------------------------------- konstanta eksperimen
@@ -124,9 +126,41 @@ def load_stopwords() -> frozenset:
     return frozenset(StopWordRemoverFactory().get_stop_words()) - NEGATIONS
 
 
-@lru_cache(maxsize=None)
+_STEM_CACHE: dict = {}
+
+
+def _load_stem_cache() -> None:
+    if not _STEM_CACHE and STEM_CACHE_CSV.exists():
+        cache = pd.read_csv(STEM_CACHE_CSV, keep_default_na=False, dtype=str)
+        _STEM_CACHE.update(zip(cache["word"], cache["stem"]))
+
+
 def stem_word(word: str) -> str:
-    return _stemmer().stem(word)
+    _load_stem_cache()
+    if word not in _STEM_CACHE:
+        _STEM_CACHE[word] = _stemmer().stem(word)
+    return _STEM_CACHE[word]
+
+
+def _stem_batch(words: list) -> list:
+    return [_stemmer().stem(w) for w in words]
+
+
+def warm_stem_cache(texts, n_jobs: int = -1, chunk: int = 2000) -> int:
+    """Stem semua kata unik secara paralel sebelum preprocess (Sastrawi ~20 ms/kata). Mengembalikan jumlah kata baru."""
+    from joblib import Parallel, delayed
+    _load_stem_cache()
+    slang, stop = load_slang_dict(), load_stopwords()
+    words = sorted({w for t in texts for x in clean_text(t).split() for w in slang.get(x, x).split() if w not in stop} - _STEM_CACHE.keys())
+    batches = [words[i:i + chunk] for i in range(0, len(words), chunk)]
+    for batch, stems in zip(batches, Parallel(n_jobs=n_jobs)(delayed(_stem_batch)(b) for b in batches)):
+        _STEM_CACHE.update(zip(batch, stems))
+    return len(words)
+
+
+def save_stem_cache() -> Path:
+    pd.DataFrame(sorted(_STEM_CACHE.items()), columns=["word", "stem"]).to_csv(STEM_CACHE_CSV, index=False)
+    return STEM_CACHE_CSV
 
 
 @lru_cache(maxsize=1)

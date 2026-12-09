@@ -15,3 +15,5 @@ kaggle.json
 
 # catatan pribadi
 docs/ide*.txt
+access_token
+prompt/

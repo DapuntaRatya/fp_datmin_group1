@@ -1,0 +1,62 @@
+{
+  "scenario": "S0",
+  "variants": [
+    {
+      "variant": "tfidf_lr_baseline",
+      "split": "val",
+      "params": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "sublinear_tf": true,
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "metrics": {
+        "macro_f1": 0.5749,
+        "accuracy": 0.8325,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7706,
+            "recall": 0.8871,
+            "f1": 0.8247,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.2195,
+            "recall": 0.0071,
+            "f1": 0.0138,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.8847,
+            "recall": 0.8877,
+            "f1": 0.8862,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6922,
+            12,
+            869
+          ],
+          [
+            831,
+            9,
+            419
+          ],
+          [
+            1230,
+            20,
+            9879
+          ]
+        ]
+      },
+      "notes": ""
+    }
+  ],
+  "updated": "2026-12-09T12:00:34"
+}

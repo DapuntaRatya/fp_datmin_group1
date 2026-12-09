@@ -11,7 +11,7 @@ Klasifikasi sentimen 3 kelas (negatif, netral, positif dari rating) dan analisis
 
 | Notebook | Isi | PJ | Kaggle |
 |---|---|---|---|
-| `00_tahap_bersama.ipynb` | dedup, label, preprocessing standar, split beku, baseline (S0) | _belum_ | CPU |
+| `00_tahap_bersama.ipynb` | dedup, label, preprocessing standar, split beku, baseline (S0) | _belum_ | lokal saja |
 | `S1_kualitas_label.ipynb` | anotasi 300 sampel, kappa, pendek vs panjang | _belum_ | CPU |
 | `S2_preprocessing_imbalance.ipynb` | varian preprocessing x imbalance | _belum_ | CPU |
 | `S3_fitur.ipynb` | TF-IDF vs FastText vs embedding IndoBERT | _belum_ | GPU T4 |
@@ -58,7 +58,7 @@ Python 3.10. Data mentah: unduh dari Kaggle `ucupsedaya/gojek-app-reviews-bahasa
 ```
 python -m venv .venv
 .venv\Scripts\activate
-pip install -r requirements.txt
+pip install -r requirements.txt   # S3 lokal: requirements-gpu.txt
 python -m pytest tests -q
 ```
 
@@ -68,8 +68,8 @@ Kaggle tidak punya "workspace tim" untuk notebook biasa. Polanya: satu **dataset
 
 1. Setelah Tahap Bersama selesai di lokal: `python kaggle/prepare.py <username>` menyiapkan `build/kaggle/dataset/` (common.py, clean.csv, split.csv, kamus, results) dan `build/kaggle/kernels/<skenario>/` (notebook + `kernel-metadata.json`, GPU hanya untuk S3).
 2. Unggah dataset (privat secara bawaan): `kaggle datasets create -p build/kaggle/dataset`. Bagikan ke anggota lewat menu **Share** di halaman dataset.
-3. Unggah notebook: `kaggle kernels push -p build/kaggle/kernels/<skenario>` (perintah ini sekaligus menjalankan notebook sekali). Tambahkan PJ skenario sebagai collaborator **Can edit** lewat **Share**.
+3. Unggah notebook: `kaggle kernels push --no-run -p build/kaggle/kernels/<skenario>` (`--no-run` = simpan tanpa menjalankan, hemat kuota). Tambahkan PJ skenario sebagai collaborator **Can edit** lewat **Share**.
 4. Di Kaggle, aktifkan **Internet** (untuk `pip install` dan unduh model) dan accelerator sesuai tabel. Notebook otomatis menemukan `common.py` di `/kaggle/input` dan menulis keluaran ke `/kaggle/working/results`.
 5. Selesai menjalankan: unduh `results/S{n}.json` (dan `_pred.csv`) dari tab Output, salin ke `results/` di repo, lalu PR. Agar S6 bisa membaca hasil skenario lain di Kaggle, perbarui dataset: `python kaggle/prepare.py <username>` lalu `kaggle datasets version -p build/kaggle/dataset -m "hasil S2-S5"`.
 
-Token API Kaggle (`kaggle.json`) milik masing-masing anggota, jangan di-commit.
+CLI Kaggle >= 1.8 butuh Python >= 3.11, jadi dipasang terpisah dari venv proyek (3.10): `py -3.12 -m venv %USERPROFILE%\.kaggle\cli-venv` lalu `%USERPROFILE%\.kaggle\cli-venv\Scripts\pip install kaggle six`. Autentikasi CLI: buat token di kaggle.com/settings/api (API Tokens, awalan `KGAT_`), simpan isinya di `%USERPROFILE%\.kaggleccess_token`. Token milik masing-masing anggota, jangan di-commit atau dikirim lewat chat. Akun wajib verifikasi nomor HP agar notebook bisa memakai GPU dan Internet.

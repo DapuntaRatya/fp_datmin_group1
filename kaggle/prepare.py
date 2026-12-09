@@ -24,7 +24,7 @@ GPU_SHAPE = "NvidiaTeslaT4"
 def build_dataset(user: str) -> Path:
     out = OUT / "dataset"
     shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)
-    files = [ROOT / "common.py", C.CLEAN_CSV, C.SPLIT_CSV, C.SLANG_CSV, *sorted(C.RESULTS_DIR.glob("S*.json")), *sorted(C.RESULTS_DIR.glob("S*_pred.csv"))]
+    files = [ROOT / "common.py", C.CLEAN_CSV, C.SPLIT_CSV, C.SLANG_CSV, C.STEM_CACHE_CSV, *sorted(C.RESULTS_DIR.glob("S*.json")), *sorted(C.RESULTS_DIR.glob("S*_pred.csv"))]
     missing = [f for f in files if not f.exists()]
     if missing:
         print("PERINGATAN, belum ada (jalankan 00_tahap_bersama dulu):", *missing, sep="\n  ")
@@ -38,7 +38,7 @@ def build_dataset(user: str) -> Path:
 
 def build_kernels(user: str) -> list[Path]:
     outs = []
-    for nb in sorted(ROOT.glob("*.ipynb")):
+    for nb in sorted(ROOT.glob("S*.ipynb")):  # 00 hanya lokal: menulis data beku, /kaggle/input read-only
         slug = f"fp-datmin-{nb.stem.lower().replace('_', '-')}"
         out = OUT / "kernels" / slug
         shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)
@@ -59,4 +59,4 @@ if __name__ == "__main__":
     ds = build_dataset(user)
     ks = build_kernels(user)
     print(f"\nDataset   : {ds}\n  pertama kali : kaggle datasets create -p \"{ds}\"\n  pembaruan    : kaggle datasets version -p \"{ds}\" -m \"pesan\"")
-    print("Notebook  :", *(f'kaggle kernels push -p "{k}"' for k in ks), sep="\n  ")
+    print("Notebook  :", *(f'kaggle kernels push --no-run -p "{k}"' for k in ks), sep="\n  ")
