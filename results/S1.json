@@ -1,0 +1,451 @@
+{
+  "scenario": "S1",
+  "variants": [
+    {
+      "variant": "kappa_antar_anotator",
+      "split": "test",
+      "params": {
+        "metode": "fleiss",
+        "anotator": [
+          "dapunta",
+          "fakhri",
+          "zikri"
+        ]
+      },
+      "metrics": {
+        "kappa": 0.8841
+      },
+      "notes": "",
+      "n": 100,
+      "n_anotator": 3,
+      "kappa_per_kelas": {
+        "negatif": 0.8921,
+        "netral": 0.6987,
+        "positif": 0.9694
+      }
+    },
+    {
+      "variant": "kappa_rating_vs_manual",
+      "split": "test",
+      "params": {
+        "label_manual": "suara terbanyak anotator, label_final bila diisi"
+      },
+      "metrics": {
+        "kappa": 0.524,
+        "macro_f1": 0.6433,
+        "accuracy": 0.6837,
+        "per_class": {
+          "negatif": {
+            "precision": 0.9697,
+            "recall": 0.5926,
+            "f1": 0.7356,
+            "support": 54
+          },
+          "netral": {
+            "precision": 0.25,
+            "recall": 0.6667,
+            "f1": 0.3636,
+            "support": 12
+          },
+          "positif": {
+            "precision": 0.8182,
+            "recall": 0.8438,
+            "f1": 0.8308,
+            "support": 32
+          }
+        },
+        "confusion_matrix": [
+          [
+            32,
+            19,
+            3
+          ],
+          [
+            1,
+            8,
+            3
+          ],
+          [
+            0,
+            5,
+            27
+          ]
+        ]
+      },
+      "notes": "",
+      "n": 98
+    },
+    {
+      "variant": "baseline_pendek",
+      "split": "val",
+      "params": {
+        "short_max_words": 3
+      },
+      "metrics": {
+        "macro_f1": 0.5387,
+        "accuracy": 0.8889,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7265,
+            "recall": 0.6031,
+            "f1": 0.6591,
+            "support": 577
+          },
+          "netral": {
+            "precision": 1.0,
+            "recall": 0.0086,
+            "f1": 0.0171,
+            "support": 116
+          },
+          "positif": {
+            "precision": 0.9112,
+            "recall": 0.9706,
+            "f1": 0.94,
+            "support": 3268
+          }
+        },
+        "confusion_matrix": [
+          [
+            348,
+            0,
+            229
+          ],
+          [
+            35,
+            1,
+            80
+          ],
+          [
+            96,
+            0,
+            3172
+          ]
+        ]
+      },
+      "notes": "",
+      "n": 3961
+    },
+    {
+      "variant": "baseline_panjang",
+      "split": "val",
+      "params": {
+        "short_max_words": 3
+      },
+      "metrics": {
+        "macro_f1": 0.57,
+        "accuracy": 0.8185,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7728,
+            "recall": 0.9095,
+            "f1": 0.8356,
+            "support": 7226
+          },
+          "netral": {
+            "precision": 0.1842,
+            "recall": 0.0061,
+            "f1": 0.0119,
+            "support": 1143
+          },
+          "positif": {
+            "precision": 0.8723,
+            "recall": 0.8531,
+            "f1": 0.8626,
+            "support": 7861
+          }
+        },
+        "confusion_matrix": [
+          [
+            6572,
+            12,
+            642
+          ],
+          [
+            796,
+            7,
+            340
+          ],
+          [
+            1136,
+            19,
+            6706
+          ]
+        ]
+      },
+      "notes": "",
+      "n": 16230
+    },
+    {
+      "variant": "baseline_label_konflik",
+      "split": "val",
+      "params": {},
+      "metrics": {
+        "macro_f1": 0.5859,
+        "accuracy": 0.8704,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7308,
+            "recall": 0.95,
+            "f1": 0.8261,
+            "support": 20
+          },
+          "netral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          },
+          "positif": {
+            "precision": 0.9146,
+            "recall": 0.9494,
+            "f1": 0.9317,
+            "support": 79
+          }
+        },
+        "confusion_matrix": [
+          [
+            19,
+            0,
+            1
+          ],
+          [
+            3,
+            0,
+            6
+          ],
+          [
+            4,
+            0,
+            75
+          ]
+        ]
+      },
+      "notes": "",
+      "n": 108
+    },
+    {
+      "variant": "baseline_label_sepakat",
+      "split": "val",
+      "params": {},
+      "metrics": {
+        "macro_f1": 0.5742,
+        "accuracy": 0.8321,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7705,
+            "recall": 0.8867,
+            "f1": 0.8245,
+            "support": 7783
+          },
+          "netral": {
+            "precision": 0.2051,
+            "recall": 0.0064,
+            "f1": 0.0124,
+            "support": 1250
+          },
+          "positif": {
+            "precision": 0.8842,
+            "recall": 0.8871,
+            "f1": 0.8857,
+            "support": 11050
+          }
+        },
+        "confusion_matrix": [
+          [
+            6901,
+            12,
+            870
+          ],
+          [
+            828,
+            8,
+            414
+          ],
+          [
+            1228,
+            19,
+            9803
+          ]
+        ]
+      },
+      "notes": "",
+      "n": 20083
+    },
+    {
+      "variant": "buang_label_konflik",
+      "split": "val",
+      "params": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "sublinear_tf": true,
+        "max_iter": 1000,
+        "random_state": 42
+      },
+      "metrics": {
+        "macro_f1": 0.5752,
+        "accuracy": 0.8329,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7715,
+            "recall": 0.8872,
+            "f1": 0.8253,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1957,
+            "recall": 0.0071,
+            "f1": 0.0138,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.885,
+            "recall": 0.8883,
+            "f1": 0.8866,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6923,
+            13,
+            867
+          ],
+          [
+            832,
+            9,
+            418
+          ],
+          [
+            1219,
+            24,
+            9886
+          ]
+        ]
+      },
+      "notes": "baseline dilatih tanpa teks label_agree < 1",
+      "n_train": 93734
+    },
+    {
+      "variant": "cl_buang_noisy",
+      "split": "val",
+      "params": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "sublinear_tf": true,
+        "max_iter": 1000,
+        "random_state": 42,
+        "cv_folds": 5,
+        "ambang": "rata-rata p kelas per kelas"
+      },
+      "metrics": {
+        "macro_f1": 0.6159,
+        "accuracy": 0.8214,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7666,
+            "recall": 0.8826,
+            "f1": 0.8205,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.208,
+            "recall": 0.1112,
+            "f1": 0.1449,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9073,
+            "recall": 0.8587,
+            "f1": 0.8823,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6887,
+            231,
+            685
+          ],
+          [
+            827,
+            140,
+            292
+          ],
+          [
+            1270,
+            302,
+            9557
+          ]
+        ]
+      },
+      "notes": "baseline dilatih tanpa label yang dicurigai salah oleh confident learning",
+      "n_train": 79773
+    },
+    {
+      "variant": "kontrol_buang_acak",
+      "split": "val",
+      "params": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "sublinear_tf": true,
+        "max_iter": 1000,
+        "random_state": 42,
+        "seeds": 3
+      },
+      "metrics": {
+        "macro_f1": 0.571,
+        "accuracy": 0.8312,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7707,
+            "recall": 0.88,
+            "f1": 0.8219,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.2857,
+            "recall": 0.0032,
+            "f1": 0.0063,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.8795,
+            "recall": 0.8904,
+            "f1": 0.8848,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6867,
+            2,
+            934
+          ],
+          [
+            831,
+            4,
+            424
+          ],
+          [
+            1212,
+            8,
+            9909
+          ]
+        ]
+      },
+      "notes": "buang acak, jumlah per kelas sama dengan cl_buang_noisy (rata-rata 3 seed)",
+      "n_train": 79773,
+      "macro_f1_sd": 0.0005
+    }
+  ],
+  "updated": "2026-12-10T02:43:34"
+}

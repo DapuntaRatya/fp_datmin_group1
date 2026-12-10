@@ -1,0 +1,172 @@
+{
+  "scenario": "S3",
+  "variants": [
+    {
+      "variant": "tfidf",
+      "split": "val",
+      "params": {
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "sublinear_tf": true
+      },
+      "metrics": {
+        "macro_f1": 0.5747,
+        "accuracy": 0.8328,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7709,
+            "recall": 0.8877,
+            "f1": 0.8252,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.186,
+            "recall": 0.0064,
+            "f1": 0.0123,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.8852,
+            "recall": 0.8879,
+            "f1": 0.8865,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6927,
+            13,
+            863
+          ],
+          [
+            833,
+            8,
+            418
+          ],
+          [
+            1226,
+            22,
+            9881
+          ]
+        ]
+      },
+      "notes": "Waktu inferensi dihitung dari teks yang sudah dipreproses (tanpa normalisasi dan stemming Sastrawi). fit_seconds = LR.fit saja. Waktu inferensi: 1.000 ulasan val acak (seed 42), setelah pemanasan 16 ulasan.",
+      "n_features": 85769,
+      "fit_seconds": 15.94,
+      "infer_ms_per_doc": 0.05
+    },
+    {
+      "variant": "indobert",
+      "split": "val",
+      "params": {
+        "model": "indobenchmark/indobert-base-p1",
+        "pooling": "mean",
+        "max_len": 128
+      },
+      "metrics": {
+        "macro_f1": 0.5803,
+        "accuracy": 0.835,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7677,
+            "recall": 0.8967,
+            "f1": 0.8272,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.2462,
+            "recall": 0.0127,
+            "f1": 0.0242,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.8942,
+            "recall": 0.8848,
+            "f1": 0.8895,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6997,
+            20,
+            786
+          ],
+          [
+            864,
+            16,
+            379
+          ],
+          [
+            1253,
+            29,
+            9847
+          ]
+        ]
+      },
+      "notes": "Perangkat: cuda. Waktu inferensi diukur dengan batch 64 (throughput), bukan latensi satu ulasan. fit_seconds = LR.fit saja. Waktu inferensi: 1.000 ulasan val acak (seed 42), setelah pemanasan 16 ulasan.",
+      "n_features": 768,
+      "fit_seconds": 54.36,
+      "infer_ms_per_doc": 4.428
+    },
+    {
+      "variant": "fasttext",
+      "split": "val",
+      "params": {
+        "model": "cc.id.300.bin (https://dl.fbaipublicfiles.com/fasttext/vectors-crawl/cc.id.300.bin.gz)",
+        "dim": 300,
+        "pooling": "mean",
+        "oov": "subword n-gram (.bin); kata tanpa n-gram diabaikan; teks tanpa kata dikenal = vektor nol"
+      },
+      "metrics": {
+        "macro_f1": 0.5494,
+        "accuracy": 0.7997,
+        "per_class": {
+          "negatif": {
+            "precision": 0.726,
+            "recall": 0.8562,
+            "f1": 0.7857,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.3636,
+            "recall": 0.0032,
+            "f1": 0.0063,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.862,
+            "recall": 0.8502,
+            "f1": 0.8561,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6681,
+            3,
+            1119
+          ],
+          [
+            859,
+            4,
+            396
+          ],
+          [
+            1663,
+            4,
+            9462
+          ]
+        ]
+      },
+      "notes": "Perangkat: cpu. Teks vektor nol: train 0.01%, val 0.01%. Waktu muat model 78 dtk tidak masuk infer_ms_per_doc. fit_seconds = LR.fit saja. Waktu inferensi: 1.000 ulasan val acak (seed 42), setelah pemanasan 16 ulasan.",
+      "n_features": 300,
+      "fit_seconds": 15.25,
+      "infer_ms_per_doc": 0.074
+    }
+  ],
+  "updated": "2026-12-09T09:40:13"
+}

@@ -1,0 +1,234 @@
+PANDUAN ANOTASI MANUAL SKENARIO S1 (KUALITAS LABEL)
+Final Project Data Mining, Kelompok 1
+===================================================================
+
+
+1. APA ITU ANOTASI DAN KENAPA PERLU
+-------------------------------------------------------------------
+Label sentimen di proyek ini TIDAK dibuat manusia. Label diambil dari
+rating bintang:
+    bintang 1 dan 2  -> negatif
+    bintang 3        -> netral
+    bintang 4 dan 5  -> positif
+
+Masalahnya, rating tidak selalu cocok dengan isi ulasan. Contohnya:
+    "aplikasi sering error, saldo hilang"  diberi bintang 5
+    "mantap"                               diberi bintang 1
+
+Anotasi adalah membaca isi ulasan, lalu menentukan sentimennya
+berdasarkan TEKS SAJA, tanpa melihat bintang. Hasilnya dibandingkan
+dengan label dari rating. Dari perbandingan itu kita tahu seberapa
+sering rating "berbohong". Itulah pertanyaan rancangan nomor 4.
+
+Yang dianotasi: 300 ulasan, 100 dari tiap label rating, diambil
+otomatis oleh notebook S1 dari data test. Kolom rating sengaja
+disembunyikan agar penilai tidak terpengaruh.
+
+
+2. SIAPA YANG MENGERJAKAN
+-------------------------------------------------------------------
+Dua anggota kelompok, disebut Anotator A dan Anotator B.
+- Keduanya menilai 300 ulasan yang sama.
+- Keduanya bekerja TERPISAH. Jangan saling melihat atau berdiskusi
+  sebelum keduanya selesai. Kalau saling mencontek, kappa
+  antaranotator menjadi tinggi secara semu dan tidak bisa dipercaya.
+- AI tidak boleh mengisi atau menyarankan label untuk baris
+  tertentu. Label harus berasal dari penilaian manusia.
+
+Perkiraan waktu: 300 ulasan pendek, sekitar 45 sampai 75 menit
+per orang.
+
+
+3. FILE YANG DIPAKAI
+-------------------------------------------------------------------
+Lembar kosong (sudah dibuat notebook):
+    data/annotation/S1_sample.csv
+    (di Kaggle ada di tab Output: annotation/S1_sample.csv)
+
+Isinya 5 kolom:
+    id           nomor ulasan. JANGAN diubah, dihapus, atau diurutkan ulang.
+    content      teks ulasan. JANGAN diubah.
+    label_A      diisi Anotator A
+    label_B      diisi Anotator B
+    label_final  diisi setelah diskusi (langkah 4d)
+
+Nilai yang boleh diisi HANYA salah satu dari tiga kata ini,
+huruf kecil, tanpa spasi tambahan:
+    negatif
+    netral
+    positif
+
+Tidak boleh ada sel yang kosong pada ketiga kolom label.
+
+
+4. LANGKAH KERJA
+-------------------------------------------------------------------
+a. Buat dua salinan lembar kosong:
+       S1_sample_A.csv  untuk Anotator A
+       S1_sample_B.csv  untuk Anotator B
+
+b. Masing-masing anotator membuka salinannya di Excel atau Google
+   Sheets, membaca kolom content, lalu mengisi kolomnya sendiri saja:
+       Anotator A mengisi label_A di S1_sample_A.csv
+       Anotator B mengisi label_B di S1_sample_B.csv
+   Tips Excel: jadikan kolom label sebagai dropdown (Data >
+   Data Validation > List: negatif,netral,positif) agar tidak salah ketik.
+
+c. Gabungkan: salin kolom label_B dari file B ke file A. Pastikan
+   urutan baris sama dengan mencocokkan kolom id, bukan nomor baris.
+
+d. Adjudikasi (diskusi). Filter baris yang label_A berbeda dengan
+   label_B. Kedua anotator membahas baris itu bersama dan menyepakati
+   satu label, lalu mengisinya di label_final. Untuk baris yang label_A
+   sama dengan label_B, label_final cukup disalin dari keduanya.
+   PENTING: label_A dan label_B TIDAK boleh diubah setelah diskusi.
+   Keduanya adalah catatan penilaian awal yang dipakai untuk kappa.
+
+e. Simpan sebagai CSV (Comma delimited, UTF-8) dengan nama persis:
+       S1_sample_annotated.csv
+   Letakkan di:
+       data/annotation/S1_sample_annotated.csv   (lokal)
+   Untuk Kaggle: unggah file itu sebagai dataset baru, lalu tambahkan
+   ke notebook S1 lewat Add Input. Notebook akan mencarinya otomatis.
+
+f. Jalankan ulang notebook S1. Bagian 2 akan terisi sendiri.
+
+
+5. ATURAN MENENTUKAN LABEL
+-------------------------------------------------------------------
+Pertanyaan kuncinya: "Kalau saya hanya membaca teks ini, apa perasaan
+penulisnya terhadap Gojek atau layanannya?"
+
+NEGATIF  : isi didominasi keluhan, kekecewaan, marah, atau kerugian.
+POSITIF  : isi didominasi pujian, puas, senang, atau terima kasih.
+NETRAL   : tidak ada emosi yang dominan, misalnya pertanyaan, saran
+           tanpa keluhan, informasi, atau teks yang tidak bermakna.
+
+Aturan untuk kasus sulit (semua contoh di bawah buatan sendiri,
+bukan diambil dari lembar anotasi):
+
+- Ulasan campuran: pilih sentimen yang DOMINAN.
+    "drivernya ramah tapi aplikasinya error terus, sudah 3 kali gagal order"
+        -> negatif (keluhan lebih berat dan lebih panjang)
+    "kadang lemot tapi overall sangat membantu, mantap"
+        -> positif
+  Jika pujian dan keluhan benar-benar seimbang, pilih netral.
+    "harga agak mahal, tapi pelayanannya cepat"
+        -> netral
+
+- Sarkasme: nilai MAKSUD sebenarnya, bukan kata-katanya.
+    "mantap, nunggu driver 1 jam, terima kasih gojek"
+        -> negatif
+
+- Saran atau permintaan fitur tanpa keluhan:
+    "tolong tambah fitur pilih warna helm"      -> netral
+  Saran yang jelas berangkat dari kekesalan:
+    "tolong perbaiki, tiap buka aplikasi langsung keluar sendiri"
+        -> negatif
+
+- Pertanyaan:
+    "bagaimana cara ganti nomor hp di akun?"    -> netral
+
+- Teks sangat pendek:
+    "mantap", "bagus", "oke banget"             -> positif
+    "jelek", "parah", "kecewa"                  -> negatif
+    "ok", "lumayan", "biasa aja"                -> netral
+      (tidak ada pujian atau keluhan yang tegas)
+
+- Teks tidak bermakna atau tidak bisa dipahami:
+    "asdfgh", "p", "gojek"                      -> netral
+
+- Ulasan tentang driver atau merchant, bukan aplikasinya, tetap
+  dinilai: pengalaman memakai layanan Gojek termasuk sentimen ke Gojek.
+
+- JANGAN menebak bintangnya. Contoh "lumayan" bisa saja diberi bintang
+  4, tapi dari teksnya saja tidak ada pujian yang tegas, jadi netral.
+  Perbedaan seperti ini justru yang ingin kita ukur.
+
+- Kalau ragu di antara dua label, tandai barisnya (misalnya beri warna
+  di Excel) tapi tetap pilih satu label. Bahas saat adjudikasi.
+
+
+6. CONTOH FILE YANG SUDAH TERISI
+-------------------------------------------------------------------
+(contoh buatan, id dan teks bukan dari lembar asli)
+
+id,content,label_A,label_B,label_final
+900001,driver ramah dan cepat sampai makasih,positif,positif,positif
+900002,aplikasi error terus saldo tidak kembali,negatif,negatif,negatif
+900003,tolong tambah fitur pilih warna helm,netral,netral,netral
+900004,lumayan,netral,positif,netral
+900005,mantap nunggu driver 1 jam,negatif,positif,negatif
+900006,harga mahal tapi pelayanan cepat,netral,negatif,netral
+
+Baris 900004 sampai 900006: label_A dan label_B berbeda, lalu
+diselesaikan saat diskusi dan hasilnya diisi di label_final.
+label_A dan label_B tetap seperti isian awal masing-masing.
+
+
+7. APA YANG DILAKUKAN NOTEBOOK DENGAN FILE INI
+-------------------------------------------------------------------
+Bagian 2 di S1_kualitas_label.ipynb:
+
+a. Validasi otomatis. Notebook berhenti dengan pesan jika:
+   - jumlah baris bukan 300,
+   - ada id yang tidak sama dengan lembar sampel,
+   - ada sel label yang kosong,
+   - ada nilai selain negatif, netral, positif.
+   Huruf besar dan spasi di awal atau akhir dirapikan otomatis.
+
+b. Menghitung dua nilai Cohen's kappa:
+   1) kappa_antar_anotator   : label_A dibanding label_B.
+      Mengukur apakah pedoman cukup jelas sehingga dua orang menilai
+      dengan cara yang sama.
+   2) kappa_rating_vs_manual : label_final dibanding label rating.
+      Mengukur seberapa jauh rating bintang mewakili isi ulasan.
+      Label manual dianggap sebagai kebenaran.
+
+c. Menampilkan persentase label rating yang berbeda dari label manual
+   per kelas, serta confusion matrix label manual dan label rating.
+
+d. Menyimpan hasilnya ke results/S1.json (split test).
+
+File ini juga bisa dipakai S6 sebagai data uji tambahan yang lebih
+bersih, karena labelnya tidak bergantung pada rating.
+
+Anotasi TIDAK dipakai untuk melatih model apa pun dan TIDAK mengubah
+label di clean.csv.
+
+
+8. CARA MEMBACA KAPPA
+-------------------------------------------------------------------
+Kappa mirip "persentase sama", tapi sudah dikurangi kesamaan yang
+bisa terjadi karena kebetulan. Rumusnya:
+    kappa = (p_o - p_e) / (1 - p_e)
+    p_o = proporsi baris yang labelnya sama
+    p_e = proporsi sama yang diharapkan jika menebak secara acak
+
+Skala Landis dan Koch:
+    < 0,00        buruk
+    0,00 - 0,20   sedikit
+    0,21 - 0,40   cukup
+    0,41 - 0,60   sedang
+    0,61 - 0,80   substansial
+    0,81 - 1,00   hampir sempurna
+
+Cara membacanya bersama:
+- Kappa antaranotator adalah batas atas yang wajar. Jika dua manusia
+  saja hanya sepakat "substansial", wajar jika rating pun tidak
+  sempurna.
+- Jika kappa rating vs manual jauh di bawah kappa antaranotator,
+  berarti rating memang sering tidak sesuai isi. Itu temuan, bukan
+  kegagalan.
+- Pada penelitian sentimen, kappa antaranotator 0,6 sampai 0,8 sudah
+  dianggap baik. Kelas netral biasanya paling sering diperdebatkan.
+
+
+9. CHECKLIST SEBELUM DISERAHKAN
+-------------------------------------------------------------------
+[ ] 300 baris, kolom id dan content tidak berubah
+[ ] label_A dan label_B diisi terpisah, tidak diubah setelah diskusi
+[ ] label_final terisi semua, hasil diskusi untuk baris yang berbeda
+[ ] hanya berisi negatif, netral, positif (huruf kecil)
+[ ] disimpan sebagai CSV UTF-8 bernama S1_sample_annotated.csv
+[ ] notebook S1 dijalankan ulang dan Bagian 2 tidak error

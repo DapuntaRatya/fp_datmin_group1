@@ -9,6 +9,7 @@ Sastrawi>=1.0.1
 gensim>=4.3
 lightgbm>=4.3
 matplotlib>=3.8
+openpyxl>=3.1  # membaca anotasi_manual.xlsx
 jupyter>=1.0
 nbformat>=5.10
 pytest>=8,<9  # 9.2 crash di Windows

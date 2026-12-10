@@ -24,7 +24,7 @@ GPU_SHAPE = "NvidiaTeslaT4"
 def build_dataset(user: str) -> Path:
     out = OUT / "dataset"
     shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)
-    files = [ROOT / "common.py", C.CLEAN_CSV, C.SPLIT_CSV, C.SLANG_CSV, C.STEM_CACHE_CSV, *sorted(C.RESULTS_DIR.glob("S*.json")), *sorted(C.RESULTS_DIR.glob("S*_pred.csv"))]
+    files = [ROOT / "common.py", C.CLEAN_CSV, C.SPLIT_CSV, C.SLANG_CSV, C.STEM_CACHE_CSV, C.DATA_DIR / "annotation" / "anotasi_manual.xlsx", *sorted(C.RESULTS_DIR.glob("S*.json")), *sorted(C.RESULTS_DIR.glob("S*_pred.csv"))]
     missing = [f for f in files if not f.exists()]
     if missing:
         print("PERINGATAN, belum ada (jalankan 00_tahap_bersama dulu):", *missing, sep="\n  ")

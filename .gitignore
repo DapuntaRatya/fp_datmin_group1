@@ -1,6 +1,5 @@
 # data mentah dan artefak yang bisa dibuat ulang
 data/raw/
-data/annotation/*.xlsx
 models/*
 !models/.gitkeep
 build/
