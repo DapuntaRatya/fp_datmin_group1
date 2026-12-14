@@ -1,7 +1,7 @@
 # Progres Final Project Data Mining Kelompok 1
 
 **Topik:** Analisis sentimen tiga kelas dan analisis topik ulasan aplikasi Gojek berbahasa Indonesia dengan ensemble learning
-**Status per:** 10 Desember 2026
+**Status per:** 14 Desember 2026
 **Metrik utama:** macro-F1 pada data validasi (`val`). Data uji (`test`) belum dipakai untuk mengevaluasi model mana pun dan baru akan dipakai satu kali di Skenario S6.
 
 ## 1. Ringkasan
@@ -9,12 +9,12 @@
 | Tahap | PJ | Status | Hasil utama (val) |
 |---|---|---|---|
 | 00 Tahap Bersama dan baseline S0 | Dapunta | Selesai, dibekukan | macro-F1 0,5743 |
-| S1 Kualitas label | Dapunta | Model selesai, anotasi 3 dari 5 anggota | macro-F1 0,6159 (confident learning) |
+| S1 Kualitas label | Dapunta | Selesai, anotasi lengkap 5 anggota | macro-F1 0,6159 (confident learning), Fleiss' kappa 0,8571 |
 | S2 Preprocessing dan imbalance | Naufal | Selesai dijalankan | macro-F1 0,6414 (normalisasi + class weight) |
 | S3 Representasi fitur | Rynofaldi | Selesai dijalankan | macro-F1 0,5803 (IndoBERT), setara TF-IDF |
-| S4 Analisis topik | Zikri | Belum dimulai | |
+| S4 Analisis topik | Zikri | Selesai dijalankan | NMF K = 5, coherence C_v 0,598, diversity 0,94 |
 | S5 Algoritma dan tuning | Fakhri | Selesai dijalankan | macro-F1 0,6322 (Logistic Regression tuned) |
-| S6 Ensemble dan evaluasi akhir | Dapunta | Menunggu S1 sampai S5 | |
+| S6 Ensemble dan evaluasi akhir | Dapunta | Belum dimulai, menunggu hasil S1 sampai S5 masuk dataset Kaggle | |
 
 ## 2. Desain eksperimen
 
@@ -44,9 +44,9 @@ Temuan utama Tahap Bersama yang menjadi dasar skenario: kelas sangat tidak seimb
 
 Pertanyaannya adalah seberapa sering rating tidak sesuai dengan isi ulasan, dan bagaimana pengaruhnya terhadap model.
 
-- **Anotasi manual:** 100 ulasan dari data uji (34 berlabel rating negatif, 33 netral, 33 positif) dinilai oleh lima anggota secara terpisah, hanya dari teksnya. Saat ini tiga anggota sudah menilai seluruh ulasan dan satu anggota menilai sebagian.
-- **Kesepakatan antaranotator:** Fleiss' kappa 0,8841 (hampir sempurna) dari tiga anotator yang lengkap. Kesepakatan terendah ada pada kelas netral (kappa per kelas 0,6987).
-- **Kesesuaian rating dengan penilaian manusia:** Cohen's kappa 0,5240 (sedang). Label rating sama dengan label manusia pada 68,4% ulasan. Ketidaksesuaian terbesar ada pada ulasan bintang 3: sekitar tiga perempat ulasan berbintang 3 dinilai manusia sebagai keluhan atau pujian, bukan netral.
+- **Anotasi manual:** 100 ulasan dari data uji (34 berlabel rating negatif, 33 netral, 33 positif) dinilai oleh lima anggota secara terpisah, hanya dari teksnya. Kelima anggota sudah menilai seluruh 100 ulasan.
+- **Kesepakatan antaranotator:** Fleiss' kappa 0,8571 (hampir sempurna) dari lima anotator. Kesepakatan terendah ada pada kelas netral (kappa per kelas 0,6778, dibanding 0,8503 untuk negatif dan 0,9542 untuk positif). Sebanyak 83 dari 100 ulasan disepakati oleh kelima anotator, dan tidak ada ulasan dengan suara seimbang.
+- **Kesesuaian rating dengan penilaian manusia:** Cohen's kappa 0,5032 (sedang). Label rating sama dengan label manusia pada 67% ulasan. Ketidaksesuaian terbesar ada pada ulasan bintang 3: 26 dari 33 ulasan (78,8%) dinilai manusia bukan netral, dan 21 di antaranya justru berisi keluhan. Ketidaksesuaian pada label rating positif 18,2% dan negatif 2,9%.
 - **Panjang teks:** baseline lebih buruk pada ulasan pendek (maksimal 3 kata), dengan macro-F1 0,5387 dibanding 0,5700 pada ulasan panjang.
 - **Perlakuan:** *confident learning* (Northcutt dkk., 2021) mendeteksi ulasan di data latih yang labelnya kemungkinan tidak sesuai isi, lalu baseline yang sama dilatih ulang tanpa ulasan tersebut. Macro-F1 naik dari 0,5743 menjadi **0,6159**, dan F1 netral naik dari 0,0123 menjadi 0,1449. Sebagai kontrol, membuang data dengan jumlah dan kelas yang sama secara acak justru menghasilkan 0,5710, sehingga kenaikan berasal dari kualitas label yang dibuang, bukan dari berkurangnya data.
 
@@ -68,7 +68,21 @@ TF-IDF, FastText (rata-rata vektor kata), dan embedding IndoBERT tanpa fine-tuni
 
 ### S4 Analisis topik (Zikri)
 
-Belum dimulai. Rencananya LDA dibandingkan dengan NMF pada kosakata yang sama dengan 5 sampai 30 topik, dinilai dengan topic coherence, lalu dilanjutkan dengan analisis sentimen per topik.
+LDA dan NMF dibandingkan pada kosakata yang sama dengan 5 sampai 30 topik, dilatih hanya pada data latih (67.330 ulasan dengan minimal 5 kata), dan dinilai dengan coherence C_v serta topic diversity.
+
+- NMF lebih koheren daripada LDA pada setiap jumlah topik (C_v 0,570 sampai 0,598, dibanding LDA 0,478 sampai 0,546).
+- Dengan aturan pemilihan yang ditetapkan sebelum melihat hasil (C_v tertinggi di antara varian dengan diversity minimal 0,7), terpilih **NMF dengan 5 topik** (C_v 0,598, diversity 0,94). Uji stabilitas pada tiga subsampel memberi C_v 0,596 ± 0,012.
+- Sentimen per topik (label rating):
+
+| Topik | Porsi ulasan | % negatif | % positif |
+|---|---|---|---|
+| GoPay, akun, dan gangguan aplikasi | 35,6% | 68,9 | 22,2 |
+| Driver dan proses pemesanan | 23,0% | 59,4 | 31,5 |
+| Harga, biaya, dan promo | 13,5% | 51,5 | 39,3 |
+| Apresiasi kemudahan dan pelayanan | 19,2% | 13,3 | 82,6 |
+| Manfaat untuk kebutuhan sehari-hari | 8,8% | 7,2 | 90,7 |
+
+- Keluhan terbesar ada pada GoPay, akun, dan gangguan aplikasi, dan porsinya naik dari 32,4% (kuartal IV 2021) menjadi 40,4% (kuartal IV 2023). Apresiasi tertinggi ada pada manfaat untuk kebutuhan sehari-hari.
 
 ### S5 Algoritma dan tuning (Fakhri)
 
@@ -91,11 +105,10 @@ Tuning memilih `class_weight="balanced"` untuk Logistic Regression dan SVM, seja
 
 ## 6. Langkah berikutnya
 
-1. Dua anggota menyelesaikan anotasi, lalu S1 dijalankan ulang untuk angka kappa final.
-2. S4 dikerjakan.
-3. S6 menggabungkan konfigurasi terbaik (preprocessing ringan, class weight, pembersihan label, dan model hasil tuning) dalam voting dan stacking, lalu mengevaluasi model final satu kali pada data uji, termasuk pada 100 ulasan berlabel manusia.
-4. Model final dipakai di prototipe Streamlit, termasuk uji ke ulasan aplikasi sejenis.
-5. Laporan disusun.
+1. Hasil S1 sampai S5 dimasukkan ke dataset Kaggle bersama agar dapat dibaca S6.
+2. S6 menggabungkan konfigurasi terbaik (preprocessing ringan, class weight, pembersihan label, dan model hasil tuning) dalam voting dan stacking, lalu mengevaluasi model final satu kali pada data uji, termasuk pada 100 ulasan berlabel manusia.
+3. Model final dipakai di prototipe Streamlit, termasuk uji ke ulasan aplikasi sejenis.
+4. Laporan disusun.
 
 ## 7. Catatan metodologi
 

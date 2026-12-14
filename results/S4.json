@@ -1,0 +1,260 @@
+{
+  "scenario": "S4",
+  "variants": [
+    {
+      "variant": "lda_k5",
+      "split": "train",
+      "params": {
+        "k": 5,
+        "top_n": 10,
+        "min_df": 5,
+        "max_df": 0.5,
+        "stopword_topik": 26,
+        "learning_method": "online",
+        "max_iter": 10
+      },
+      "metrics": {
+        "coherence_cv": 0.5464,
+        "diversity": 0.92
+      },
+      "notes": "",
+      "fit_seconds": 90.42,
+      "n_iter": 10
+    },
+    {
+      "variant": "lda_k10",
+      "split": "train",
+      "params": {
+        "k": 10,
+        "top_n": 10,
+        "min_df": 5,
+        "max_df": 0.5,
+        "stopword_topik": 26,
+        "learning_method": "online",
+        "max_iter": 10
+      },
+      "metrics": {
+        "coherence_cv": 0.5221,
+        "diversity": 0.93
+      },
+      "notes": "",
+      "fit_seconds": 97.22,
+      "n_iter": 10
+    },
+    {
+      "variant": "lda_k15",
+      "split": "train",
+      "params": {
+        "k": 15,
+        "top_n": 10,
+        "min_df": 5,
+        "max_df": 0.5,
+        "stopword_topik": 26,
+        "learning_method": "online",
+        "max_iter": 10
+      },
+      "metrics": {
+        "coherence_cv": 0.5399,
+        "diversity": 0.92
+      },
+      "notes": "",
+      "fit_seconds": 100.85,
+      "n_iter": 10
+    },
+    {
+      "variant": "lda_k20",
+      "split": "train",
+      "params": {
+        "k": 20,
+        "top_n": 10,
+        "min_df": 5,
+        "max_df": 0.5,
+        "stopword_topik": 26,
+        "learning_method": "online",
+        "max_iter": 10
+      },
+      "metrics": {
+        "coherence_cv": 0.4998,
+        "diversity": 0.905
+      },
+      "notes": "",
+      "fit_seconds": 104.67,
+      "n_iter": 10
+    },
+    {
+      "variant": "lda_k25",
+      "split": "train",
+      "params": {
+        "k": 25,
+        "top_n": 10,
+        "min_df": 5,
+        "max_df": 0.5,
+        "stopword_topik": 26,
+        "learning_method": "online",
+        "max_iter": 10
+      },
+      "metrics": {
+        "coherence_cv": 0.4784,
+        "diversity": 0.888
+      },
+      "notes": "",
+      "fit_seconds": 112.34,
+      "n_iter": 10
+    },
+    {
+      "variant": "lda_k30",
+      "split": "train",
+      "params": {
+        "k": 30,
+        "top_n": 10,
+        "min_df": 5,
+        "max_df": 0.5,
+        "stopword_topik": 26,
+        "learning_method": "online",
+        "max_iter": 10
+      },
+      "metrics": {
+        "coherence_cv": 0.4843,
+        "diversity": 0.9267
+      },
+      "notes": "",
+      "fit_seconds": 114.15,
+      "n_iter": 10
+    },
+    {
+      "variant": "nmf_k10",
+      "split": "train",
+      "params": {
+        "k": 10,
+        "top_n": 10,
+        "min_df": 5,
+        "max_df": 0.5,
+        "stopword_topik": 26,
+        "init": "nndsvd",
+        "max_iter": 1000
+      },
+      "metrics": {
+        "coherence_cv": 0.5698,
+        "diversity": 0.76
+      },
+      "notes": "",
+      "fit_seconds": 2.08,
+      "n_iter": 43
+    },
+    {
+      "variant": "nmf_k15",
+      "split": "train",
+      "params": {
+        "k": 15,
+        "top_n": 10,
+        "min_df": 5,
+        "max_df": 0.5,
+        "stopword_topik": 26,
+        "init": "nndsvd",
+        "max_iter": 1000
+      },
+      "metrics": {
+        "coherence_cv": 0.5938,
+        "diversity": 0.74
+      },
+      "notes": "",
+      "fit_seconds": 5.78,
+      "n_iter": 86
+    },
+    {
+      "variant": "nmf_k20",
+      "split": "train",
+      "params": {
+        "k": 20,
+        "top_n": 10,
+        "min_df": 5,
+        "max_df": 0.5,
+        "stopword_topik": 26,
+        "init": "nndsvd",
+        "max_iter": 1000
+      },
+      "metrics": {
+        "coherence_cv": 0.5854,
+        "diversity": 0.685
+      },
+      "notes": "",
+      "fit_seconds": 38.03,
+      "n_iter": 402
+    },
+    {
+      "variant": "nmf_k25",
+      "split": "train",
+      "params": {
+        "k": 25,
+        "top_n": 10,
+        "min_df": 5,
+        "max_df": 0.5,
+        "stopword_topik": 26,
+        "init": "nndsvd",
+        "max_iter": 1000
+      },
+      "metrics": {
+        "coherence_cv": 0.5706,
+        "diversity": 0.624
+      },
+      "notes": "",
+      "fit_seconds": 18.54,
+      "n_iter": 111
+    },
+    {
+      "variant": "nmf_k30",
+      "split": "train",
+      "params": {
+        "k": 30,
+        "top_n": 10,
+        "min_df": 5,
+        "max_df": 0.5,
+        "stopword_topik": 26,
+        "init": "nndsvd",
+        "max_iter": 1000
+      },
+      "metrics": {
+        "coherence_cv": 0.5794,
+        "diversity": 0.6067
+      },
+      "notes": "",
+      "fit_seconds": 10.95,
+      "n_iter": 45
+    },
+    {
+      "variant": "nmf_k5",
+      "split": "train",
+      "params": {
+        "k": 5,
+        "top_n": 10,
+        "min_df": 5,
+        "max_df": 0.5,
+        "stopword_topik": 26,
+        "init": "nndsvd",
+        "max_iter": 1000
+      },
+      "metrics": {
+        "coherence_cv": 0.5979,
+        "diversity": 0.94
+      },
+      "notes": "terpilih",
+      "fit_seconds": 1.02,
+      "n_iter": 42,
+      "stabilitas": {
+        "runs": 3,
+        "frac": 0.9,
+        "cv_mean": 0.5955,
+        "cv_std": 0.0124,
+        "jaccard_mean": 0.7114,
+        "jaccard_per_topik": [
+          0.5556,
+          0.735,
+          0.8788,
+          0.8283,
+          0.5595
+        ]
+      }
+    }
+  ],
+  "updated": "2026-12-14T11:36:28"
+}

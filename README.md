@@ -11,13 +11,13 @@ Klasifikasi sentimen 3 kelas (negatif, netral, positif dari rating) dan analisis
 
 | Notebook | Isi | PJ | Kaggle |
 |---|---|---|---|
-| `00_tahap_bersama.ipynb` | dedup, label, preprocessing standar, split beku, baseline (S0) | _belum_ | lokal saja |
-| `S1_kualitas_label.ipynb` | anotasi 300 sampel, kappa, pendek vs panjang | _belum_ | CPU |
-| `S2_preprocessing_imbalance.ipynb` | varian preprocessing x imbalance | _belum_ | CPU |
-| `S3_fitur.ipynb` | TF-IDF vs FastText vs embedding IndoBERT | _belum_ | GPU T4 |
-| `S4_topik.ipynb` | LDA vs NMF, k 5 sampai 30, sentimen per topik | _belum_ | CPU |
-| `S5_algoritma_tuning.ipynb` | NB vs LR vs SVM, default vs tuned | _belum_ | CPU |
-| `S6_ensemble.ipynb` | voting, stacking, RF, LightGBM, evaluasi akhir test | _belum_ | CPU |
+| `00_tahap_bersama.ipynb` | dedup, label, preprocessing standar, split beku, baseline (S0) | Dapunta Adyapaksi Ratyanasja | lokal saja |
+| `S1_kualitas_label.ipynb` | anotasi manual 100 ulasan oleh 5 anggota, kappa, pendek vs panjang | Dapunta Adyapaksi Ratyanasja | CPU |
+| `S2_preprocessing_imbalance.ipynb` | varian preprocessing x imbalance | Naufal Dariskarim | CPU |
+| `S3_fitur.ipynb` | TF-IDF vs FastText vs embedding IndoBERT | Rynofaldi Damario Dzaki | GPU T4 |
+| `S4_topik.ipynb` | LDA vs NMF, k 5 sampai 30, sentimen per topik | Syah Amin Zikri | CPU |
+| `S5_algoritma_tuning.ipynb` | NB vs LR vs SVM, default vs tuned | Fakhri Abraar Wiryadisastra | CPU |
+| `S6_ensemble.ipynb` | voting, stacking, RF, LightGBM, evaluasi akhir test | Dapunta Adyapaksi Ratyanasja | CPU |
 
 ## Struktur
 
@@ -64,10 +64,10 @@ python -m pytest tests -q
 
 ## Menjalankan di Kaggle (GPU)
 
-Kaggle tidak punya "workspace tim" untuk notebook biasa. Polanya: satu **dataset privat bersama** + satu **notebook per skenario**, dibagikan ke anggota sebagai collaborator. Setiap akun memakai kuota GPU mingguannya sendiri.
+Kaggle tidak punya "workspace tim" untuk notebook biasa. Polanya: satu **dataset publik bersama** + satu **notebook publik per skenario**, dibagikan ke anggota sebagai collaborator. Setiap akun memakai kuota GPU mingguannya sendiri.
 
 1. Setelah Tahap Bersama selesai di lokal: `python kaggle/prepare.py <username>` menyiapkan `build/kaggle/dataset/` (common.py, clean.csv, split.csv, kamus, results) dan `build/kaggle/kernels/<skenario>/` (notebook + `kernel-metadata.json`, GPU hanya untuk S3).
-2. Unggah dataset (privat secara bawaan): `kaggle datasets create -p build/kaggle/dataset`. Bagikan ke anggota lewat menu **Share** di halaman dataset.
+2. Unggah dataset sebagai publik: `kaggle datasets create -p build/kaggle/dataset --public`. Dataset dan notebook proyek ini wajib publik. Bagikan ke anggota lewat menu **Share** di halaman dataset.
 3. Unggah notebook: `kaggle kernels push --no-run -p build/kaggle/kernels/<skenario>` (`--no-run` = simpan tanpa menjalankan, hemat kuota). Tambahkan PJ skenario sebagai collaborator **Can edit** lewat **Share**.
 4. Di Kaggle, aktifkan **Internet** (untuk `pip install` dan unduh model) dan accelerator sesuai tabel. Notebook otomatis menemukan `common.py` di `/kaggle/input` dan menulis keluaran ke `/kaggle/working/results`.
 5. Selesai menjalankan: unduh `results/S{n}.json` (dan `_pred.csv`) dari tab Output, salin ke `results/` di repo, lalu PR. Agar S6 bisa membaca hasil skenario lain di Kaggle, perbarui dataset: `python kaggle/prepare.py <username>` lalu `kaggle datasets version -p build/kaggle/dataset -m "hasil S2-S5"`.

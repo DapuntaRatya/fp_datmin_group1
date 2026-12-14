@@ -44,7 +44,7 @@ def build_kernels(user: str) -> list[Path]:
         shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True)
         shutil.copy2(nb, out / nb.name)
         gpu = nb.name in GPU_NOTEBOOKS
-        meta = {"id": f"{user}/{slug}", "title": slug, "code_file": nb.name, "language": "python", "kernel_type": "notebook", "is_private": True, "enable_gpu": gpu, "enable_internet": True, "dataset_sources": [f"{user}/{DATASET_SLUG}", SOURCE_DATASET], "competition_sources": [], "kernel_sources": []}
+        meta = {"id": f"{user}/{slug}", "title": slug, "code_file": nb.name, "language": "python", "kernel_type": "notebook", "is_private": False, "enable_gpu": gpu, "enable_internet": True, "dataset_sources": [f"{user}/{DATASET_SLUG}", SOURCE_DATASET], "competition_sources": [], "kernel_sources": []}
         if gpu:
             meta["machine_shape"] = GPU_SHAPE
         (out / "kernel-metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
