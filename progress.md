@@ -113,4 +113,5 @@ Tuning memilih `class_weight="balanced"` untuk Logistic Regression dan SVM, seja
 
 - Semua pemilihan konfigurasi memakai `val`. Data `test` hanya dibuka di S1 untuk membaca teks yang dianotasi, tanpa melatih atau memilih model, dan di S6 satu kali untuk evaluasi akhir setelah pilihan dikunci.
 - Karena konfigurasi terbaik di S2 dan S5 dipilih dan dilaporkan pada `val` yang sama, angka terbaiknya sedikit optimistis. Karena itu angka akhir proyek adalah hasil S6 pada `test`.
+- Model final dipilih dengan aturan yang ditulis di notebook S6 dan dikunci sebelum `test` dibuka, yaitu ensemble dengan macro-F1 `val` tertinggi. Model final yang juga dipakai di Streamlit adalah soft voting berbobot (macro-F1 `test` 0,6391). Selisihnya terhadap model tunggal terbaik (Logistic Regression, `test` 0,6350) tidak bermakna secara statistik di `val` maupun `test`. Karena itu model final dilaporkan setara dengan model tunggal terbaik, bukan lebih baik.
 - Seluruh kode, data beku, dan hasil tersedia di repositori GitHub kelompok dan notebook Kaggle masing-masing skenario.
