@@ -2,6 +2,9 @@
 data/raw/
 models/*
 !models/.gitkeep
+# dua model yang dipakai aplikasi Streamlit ikut di-commit agar bisa di-deploy
+!models/S6_final.joblib
+!models/S4_topic_model.joblib
 build/
 
 # lingkungan

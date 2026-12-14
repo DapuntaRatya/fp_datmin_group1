@@ -13,3 +13,6 @@ openpyxl>=3.1  # membaca anotasi_manual.xlsx
 jupyter>=1.0
 nbformat>=5.10
 pytest>=8,<9  # 9.2 crash di Windows
+streamlit>=1.50  # untuk menjalankan aplikasi secara lokal; versi deploy dikunci di app/requirements.txt
+altair>=5
+google-play-scraper>=1.2
