@@ -14,7 +14,7 @@
 | S3 Representasi fitur | Rynofaldi | Selesai dijalankan | macro-F1 0,5803 (IndoBERT), setara TF-IDF |
 | S4 Analisis topik | Zikri | Selesai dijalankan | NMF K = 5, coherence C_v 0,598, diversity 0,94 |
 | S5 Algoritma dan tuning | Fakhri | Selesai dijalankan | macro-F1 0,6322 (Logistic Regression tuned) |
-| S6 Ensemble dan evaluasi akhir | Dapunta | Belum dimulai, menunggu hasil S1 sampai S5 masuk dataset Kaggle | |
+| S6 Ensemble dan evaluasi akhir | Dapunta | Belum dimulai; hasil S0 sampai S5 sudah ada di dataset Kaggle versi 5 | |
 
 ## 2. Desain eksperimen
 
@@ -105,10 +105,9 @@ Tuning memilih `class_weight="balanced"` untuk Logistic Regression dan SVM, seja
 
 ## 6. Langkah berikutnya
 
-1. Hasil S1 sampai S5 dimasukkan ke dataset Kaggle bersama agar dapat dibaca S6.
-2. S6 menggabungkan konfigurasi terbaik (preprocessing ringan, class weight, pembersihan label, dan model hasil tuning) dalam voting dan stacking, lalu mengevaluasi model final satu kali pada data uji, termasuk pada 100 ulasan berlabel manusia.
-3. Model final dipakai di prototipe Streamlit, termasuk uji ke ulasan aplikasi sejenis.
-4. Laporan disusun.
+1. S6 menggabungkan konfigurasi terbaik (preprocessing ringan, class weight, pembersihan label, dan model hasil tuning) dalam voting dan stacking, lalu mengevaluasi model final satu kali pada data uji, termasuk pada 100 ulasan berlabel manusia.
+2. Model final dipakai di prototipe Streamlit, termasuk uji ke ulasan aplikasi sejenis.
+3. Laporan disusun.
 
 ## 7. Catatan metodologi
 
