@@ -5,6 +5,7 @@ Tidak ada kode tampilan di sini, sehingga semua fungsi bisa diuji tanpa Streamli
 import json
 import sys
 import warnings
+from datetime import timedelta, timezone
 from pathlib import Path
 
 import numpy as np
@@ -26,6 +27,7 @@ BAHASA, NEGARA = "id", "id"
 MAKS_BARIS_BATCH = 2000          # batas ulasan per analisis batch agar aplikasi tetap responsif
 MAKS_SCRAPING = 500              # batas ulasan per pengambilan dari Play Store
 CACHE_SCRAPING_DETIK = 3600      # hasil scraping disimpan satu jam
+WIB = timezone(timedelta(hours=7))  # waktu ulasan ditampilkan dalam WIB di mana pun server berjalan
 AMBANG_KONTRIBUSI = 0.15         # kata disorot bila kontribusinya minimal 15% dari kata terkuat
 N_KATA_KUNCI_TAMPIL = 6
 
@@ -123,6 +125,8 @@ def ambil_ulasan_play_store(jumlah, app_id=APP_ID_GOJEK):
     if not hasil:
         return pd.DataFrame(columns=["content", "score", "at"])
     df = pd.DataFrame(hasil)[["content", "score", "at", "reviewCreatedVersion"]]
+    # Pustaka scraper memberi waktu lokal server tanpa zona waktu; ubah ke WIB agar sama di laptop dan di cloud.
+    df["at"] = [h["at"].astimezone(WIB).replace(tzinfo=None) if h.get("at") else None for h in hasil]
     return df.rename(columns={"reviewCreatedVersion": "versi_aplikasi"})
 
 
