@@ -21,9 +21,8 @@ T.judul("Analisis batch dan scraping",
         "Analisis banyak ulasan sekaligus dari file CSV, atau ambil ulasan terbaru Gojek langsung dari Google Play.")
 
 
-@st.cache_data(ttl=core.CACHE_SCRAPING_DETIK, show_spinner=False)
-def ambil(jumlah):
-    return core.ambil_ulasan_play_store(jumlah)
+# Cache dipasang langsung pada fungsi inti agar perubahan kodenya otomatis membatalkan hasil lama.
+ambil = st.cache_data(ttl=core.CACHE_SCRAPING_DETIK, show_spinner=False)(core.ambil_ulasan_play_store)
 
 
 def tebak(kolom, calon):
