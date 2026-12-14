@@ -1,0 +1,2194 @@
+{
+  "scenario": "S6",
+  "variants": [
+    {
+      "variant": "gabungan|prep=standar|cl=tanpa|bobot=tanpa",
+      "split": "val",
+      "params": {
+        "prep": "standar",
+        "cl": "tanpa",
+        "bobot": "tanpa",
+        "model": "lr",
+        "C": 1.1400863701127328,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "sublinear_tf": true
+      },
+      "metrics": {
+        "macro_f1": 0.5771,
+        "accuracy": 0.8329,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7721,
+            "recall": 0.8859,
+            "f1": 0.8251,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.26,
+            "recall": 0.0103,
+            "f1": 0.0199,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.8841,
+            "recall": 0.8888,
+            "f1": 0.8864,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6913,
+            14,
+            876
+          ],
+          [
+            825,
+            13,
+            421
+          ],
+          [
+            1215,
+            23,
+            9891
+          ]
+        ]
+      },
+      "notes": "Bagian 1: faktorial",
+      "fit_seconds": 24.28,
+      "infer_ms_per_doc": 0.0008,
+      "n_train": 94224,
+      "n_features": 85769
+    },
+    {
+      "variant": "gabungan|prep=standar|cl=tanpa|bobot=seimbang",
+      "split": "val",
+      "params": {
+        "prep": "standar",
+        "cl": "tanpa",
+        "bobot": "seimbang",
+        "model": "lr",
+        "C": 1.1400863701127328,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "sublinear_tf": true
+      },
+      "metrics": {
+        "macro_f1": 0.6322,
+        "accuracy": 0.784,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7874,
+            "recall": 0.7869,
+            "f1": 0.7871,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1774,
+            "recall": 0.3368,
+            "f1": 0.2324,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9263,
+            "recall": 0.8326,
+            "f1": 0.877,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6140,
+            1150,
+            513
+          ],
+          [
+            611,
+            424,
+            224
+          ],
+          [
+            1047,
+            816,
+            9266
+          ]
+        ]
+      },
+      "notes": "Bagian 1: faktorial",
+      "fit_seconds": 20.92,
+      "infer_ms_per_doc": 0.0009,
+      "n_train": 94224,
+      "n_features": 85769
+    },
+    {
+      "variant": "gabungan|prep=standar|cl=cl|bobot=tanpa",
+      "split": "val",
+      "params": {
+        "prep": "standar",
+        "cl": "cl",
+        "bobot": "tanpa",
+        "model": "lr",
+        "C": 1.1400863701127328,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "sublinear_tf": true
+      },
+      "metrics": {
+        "macro_f1": 0.6167,
+        "accuracy": 0.8203,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7677,
+            "recall": 0.8786,
+            "f1": 0.8194,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.2025,
+            "recall": 0.1168,
+            "f1": 0.1481,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9075,
+            "recall": 0.859,
+            "f1": 0.8826,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6856,
+            267,
+            680
+          ],
+          [
+            818,
+            147,
+            294
+          ],
+          [
+            1257,
+            312,
+            9560
+          ]
+        ]
+      },
+      "notes": "Bagian 1: faktorial",
+      "fit_seconds": 10.12,
+      "infer_ms_per_doc": 0.0007,
+      "n_train": 79773,
+      "n_features": 71324
+    },
+    {
+      "variant": "gabungan|prep=standar|cl=cl|bobot=seimbang",
+      "split": "val",
+      "params": {
+        "prep": "standar",
+        "cl": "cl",
+        "bobot": "seimbang",
+        "model": "lr",
+        "C": 1.1400863701127328,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "sublinear_tf": true
+      },
+      "metrics": {
+        "macro_f1": 0.6287,
+        "accuracy": 0.776,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7932,
+            "recall": 0.7883,
+            "f1": 0.7907,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1636,
+            "recall": 0.3566,
+            "f1": 0.2243,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9356,
+            "recall": 0.8148,
+            "f1": 0.871,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6151,
+            1226,
+            426
+          ],
+          [
+            612,
+            449,
+            198
+          ],
+          [
+            992,
+            1069,
+            9068
+          ]
+        ]
+      },
+      "notes": "Bagian 1: faktorial",
+      "fit_seconds": 12.95,
+      "infer_ms_per_doc": 0.0007,
+      "n_train": 79773,
+      "n_features": 71324
+    },
+    {
+      "variant": "gabungan|prep=normalisasi|cl=tanpa|bobot=tanpa",
+      "split": "val",
+      "params": {
+        "prep": "normalisasi",
+        "cl": "tanpa",
+        "bobot": "tanpa",
+        "model": "lr",
+        "C": 1.1400863701127328,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "sublinear_tf": true
+      },
+      "metrics": {
+        "macro_f1": 0.5814,
+        "accuracy": 0.8366,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7752,
+            "recall": 0.8913,
+            "f1": 0.8292,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.2078,
+            "recall": 0.0127,
+            "f1": 0.024,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.8904,
+            "recall": 0.8915,
+            "f1": 0.8909,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6955,
+            25,
+            823
+          ],
+          [
+            845,
+            16,
+            398
+          ],
+          [
+            1172,
+            36,
+            9921
+          ]
+        ]
+      },
+      "notes": "Bagian 1: faktorial",
+      "fit_seconds": 21.5,
+      "infer_ms_per_doc": 0.0012,
+      "n_train": 94224,
+      "n_features": 106057
+    },
+    {
+      "variant": "gabungan|prep=normalisasi|cl=tanpa|bobot=seimbang",
+      "split": "val",
+      "params": {
+        "prep": "normalisasi",
+        "cl": "tanpa",
+        "bobot": "seimbang",
+        "model": "lr",
+        "C": 1.1400863701127328,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "sublinear_tf": true
+      },
+      "metrics": {
+        "macro_f1": 0.6421,
+        "accuracy": 0.7935,
+        "per_class": {
+          "negatif": {
+            "precision": 0.8037,
+            "recall": 0.8011,
+            "f1": 0.8024,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1848,
+            "recall": 0.3503,
+            "f1": 0.242,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9304,
+            "recall": 0.8383,
+            "f1": 0.8819,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6251,
+            1077,
+            475
+          ],
+          [
+            595,
+            441,
+            223
+          ],
+          [
+            932,
+            868,
+            9329
+          ]
+        ]
+      },
+      "notes": "Bagian 1: faktorial",
+      "fit_seconds": 27.46,
+      "infer_ms_per_doc": 0.001,
+      "n_train": 94224,
+      "n_features": 106057
+    },
+    {
+      "variant": "gabungan|prep=normalisasi|cl=cl|bobot=tanpa",
+      "split": "val",
+      "params": {
+        "prep": "normalisasi",
+        "cl": "cl",
+        "bobot": "tanpa",
+        "model": "lr",
+        "C": 1.1400863701127328,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "sublinear_tf": true
+      },
+      "metrics": {
+        "macro_f1": 0.6183,
+        "accuracy": 0.8277,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7694,
+            "recall": 0.8899,
+            "f1": 0.8253,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.2187,
+            "recall": 0.1041,
+            "f1": 0.141,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9121,
+            "recall": 0.866,
+            "f1": 0.8885,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6944,
+            210,
+            649
+          ],
+          [
+            848,
+            131,
+            280
+          ],
+          [
+            1233,
+            258,
+            9638
+          ]
+        ]
+      },
+      "notes": "Bagian 1: faktorial",
+      "fit_seconds": 10.55,
+      "infer_ms_per_doc": 0.0009,
+      "n_train": 79773,
+      "n_features": 88622
+    },
+    {
+      "variant": "gabungan|prep=normalisasi|cl=cl|bobot=seimbang",
+      "split": "val",
+      "params": {
+        "prep": "normalisasi",
+        "cl": "cl",
+        "bobot": "seimbang",
+        "model": "lr",
+        "C": 1.1400863701127328,
+        "ngram_range": [
+          1,
+          2
+        ],
+        "min_df": 2,
+        "sublinear_tf": true
+      },
+      "metrics": {
+        "macro_f1": 0.6396,
+        "accuracy": 0.7839,
+        "per_class": {
+          "negatif": {
+            "precision": 0.8019,
+            "recall": 0.8015,
+            "f1": 0.8017,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1768,
+            "recall": 0.3852,
+            "f1": 0.2424,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.942,
+            "recall": 0.8167,
+            "f1": 0.8749,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6254,
+            1167,
+            382
+          ],
+          [
+            596,
+            485,
+            178
+          ],
+          [
+            949,
+            1091,
+            9089
+          ]
+        ]
+      },
+      "notes": "Bagian 1: faktorial",
+      "fit_seconds": 15.57,
+      "infer_ms_per_doc": 0.0008,
+      "n_train": 79773,
+      "n_features": 88622
+    },
+    {
+      "variant": "kandidat|prep=normalisasi|cl=tanpa|bobot=seimbang|nb",
+      "split": "val",
+      "params": {
+        "konfigurasi": {
+          "prep": "normalisasi",
+          "cl": "tanpa",
+          "bobot": "seimbang"
+        },
+        "jenis": "tunggal",
+        "base_params": {
+          "nb": {
+            "alpha": 0.2537815508265665
+          }
+        }
+      },
+      "metrics": {
+        "macro_f1": 0.6304,
+        "accuracy": 0.7708,
+        "per_class": {
+          "negatif": {
+            "precision": 0.783,
+            "recall": 0.7842,
+            "f1": 0.7836,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1689,
+            "recall": 0.3971,
+            "f1": 0.237,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9499,
+            "recall": 0.8037,
+            "f1": 0.8707,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6119,
+            1376,
+            308
+          ],
+          [
+            595,
+            500,
+            164
+          ],
+          [
+            1101,
+            1084,
+            8944
+          ]
+        ]
+      },
+      "notes": "Bagian 2",
+      "fit_seconds": 0.25,
+      "infer_ms_per_doc": 0.0003,
+      "n_train": 94224,
+      "n_features": 106057
+    },
+    {
+      "variant": "kandidat|prep=normalisasi|cl=tanpa|bobot=seimbang|lr",
+      "split": "val",
+      "params": {
+        "konfigurasi": {
+          "prep": "normalisasi",
+          "cl": "tanpa",
+          "bobot": "seimbang"
+        },
+        "jenis": "tunggal",
+        "base_params": {
+          "lr": {
+            "C": 1.256104370001356
+          }
+        }
+      },
+      "metrics": {
+        "macro_f1": 0.6421,
+        "accuracy": 0.7945,
+        "per_class": {
+          "negatif": {
+            "precision": 0.8027,
+            "recall": 0.803,
+            "f1": 0.8029,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1851,
+            "recall": 0.3447,
+            "f1": 0.2408,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9305,
+            "recall": 0.8394,
+            "f1": 0.8826,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6266,
+            1062,
+            475
+          ],
+          [
+            602,
+            434,
+            223
+          ],
+          [
+            938,
+            849,
+            9342
+          ]
+        ]
+      },
+      "notes": "Bagian 2",
+      "fit_seconds": 20.52,
+      "infer_ms_per_doc": 0.0009,
+      "n_train": 94224,
+      "n_features": 106057
+    },
+    {
+      "variant": "kandidat|prep=normalisasi|cl=tanpa|bobot=seimbang|svm",
+      "split": "val",
+      "params": {
+        "konfigurasi": {
+          "prep": "normalisasi",
+          "cl": "tanpa",
+          "bobot": "seimbang"
+        },
+        "jenis": "tunggal",
+        "base_params": {
+          "svm": {
+            "C": 0.12561043700013558
+          }
+        }
+      },
+      "metrics": {
+        "macro_f1": 0.6413,
+        "accuracy": 0.7888,
+        "per_class": {
+          "negatif": {
+            "precision": 0.8072,
+            "recall": 0.788,
+            "f1": 0.7975,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1827,
+            "recall": 0.3733,
+            "f1": 0.2453,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9308,
+            "recall": 0.8364,
+            "f1": 0.8811,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6149,
+            1180,
+            474
+          ],
+          [
+            571,
+            470,
+            218
+          ],
+          [
+            898,
+            923,
+            9308
+          ]
+        ]
+      },
+      "notes": "Bagian 2",
+      "fit_seconds": 2.26,
+      "infer_ms_per_doc": 0.0002,
+      "n_train": 94224,
+      "n_features": 106057
+    },
+    {
+      "variant": "kandidat|prep=normalisasi|cl=tanpa|bobot=seimbang|hard_voting",
+      "split": "val",
+      "params": {
+        "konfigurasi": {
+          "prep": "normalisasi",
+          "cl": "tanpa",
+          "bobot": "seimbang"
+        },
+        "jenis": "heterogen",
+        "base_params": {
+          "nb": {
+            "alpha": 0.2537815508265665
+          },
+          "lr": {
+            "C": 1.256104370001356
+          },
+          "svm": {
+            "C": 0.12561043700013558
+          }
+        }
+      },
+      "metrics": {
+        "macro_f1": 0.6405,
+        "accuracy": 0.791,
+        "per_class": {
+          "negatif": {
+            "precision": 0.8022,
+            "recall": 0.7984,
+            "f1": 0.8003,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1814,
+            "recall": 0.3542,
+            "f1": 0.24,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9327,
+            "recall": 0.8353,
+            "f1": 0.8813,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6230,
+            1115,
+            458
+          ],
+          [
+            600,
+            446,
+            213
+          ],
+          [
+            936,
+            897,
+            9296
+          ]
+        ]
+      },
+      "notes": "Bagian 2",
+      "fit_seconds": 22.21,
+      "infer_ms_per_doc": 0.0053,
+      "n_train": 94224,
+      "n_features": 106057
+    },
+    {
+      "variant": "kandidat|prep=normalisasi|cl=tanpa|bobot=seimbang|soft_voting",
+      "split": "val",
+      "params": {
+        "konfigurasi": {
+          "prep": "normalisasi",
+          "cl": "tanpa",
+          "bobot": "seimbang"
+        },
+        "jenis": "heterogen",
+        "base_params": {
+          "nb": {
+            "alpha": 0.2537815508265665
+          },
+          "lr": {
+            "C": 1.256104370001356
+          },
+          "svm": {
+            "C": 0.12561043700013558
+          }
+        }
+      },
+      "metrics": {
+        "macro_f1": 0.64,
+        "accuracy": 0.7825,
+        "per_class": {
+          "negatif": {
+            "precision": 0.8056,
+            "recall": 0.785,
+            "f1": 0.7951,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1772,
+            "recall": 0.4019,
+            "f1": 0.2459,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9421,
+            "recall": 0.8239,
+            "f1": 0.8791,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6125,
+            1307,
+            371
+          ],
+          [
+            561,
+            506,
+            192
+          ],
+          [
+            917,
+            1043,
+            9169
+          ]
+        ]
+      },
+      "notes": "Bagian 2",
+      "fit_seconds": 30.58,
+      "infer_ms_per_doc": 0.0067,
+      "n_train": 94224,
+      "n_features": 106057
+    },
+    {
+      "variant": "kandidat|prep=normalisasi|cl=tanpa|bobot=seimbang|soft_voting_berbobot",
+      "split": "val",
+      "params": {
+        "konfigurasi": {
+          "prep": "normalisasi",
+          "cl": "tanpa",
+          "bobot": "seimbang"
+        },
+        "jenis": "heterogen",
+        "base_params": {
+          "nb": {
+            "alpha": 0.2537815508265665
+          },
+          "lr": {
+            "C": 1.256104370001356
+          },
+          "svm": {
+            "C": 0.12561043700013558
+          }
+        },
+        "bobot_nb_lr_svm": [
+          0.3,
+          0.6,
+          0.1
+        ]
+      },
+      "metrics": {
+        "macro_f1": 0.6418,
+        "accuracy": 0.7903,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7999,
+            "recall": 0.8021,
+            "f1": 0.801,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1819,
+            "recall": 0.3662,
+            "f1": 0.2431,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9394,
+            "recall": 0.8299,
+            "f1": 0.8813,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6259,
+            1151,
+            393
+          ],
+          [
+            595,
+            461,
+            203
+          ],
+          [
+            971,
+            922,
+            9236
+          ]
+        ]
+      },
+      "notes": "Bagian 2",
+      "fit_seconds": 29.83,
+      "infer_ms_per_doc": 0.0056,
+      "n_train": 94224,
+      "n_features": 106057
+    },
+    {
+      "variant": "kandidat|prep=normalisasi|cl=tanpa|bobot=seimbang|stacking",
+      "split": "val",
+      "params": {
+        "konfigurasi": {
+          "prep": "normalisasi",
+          "cl": "tanpa",
+          "bobot": "seimbang"
+        },
+        "jenis": "heterogen",
+        "base_params": {
+          "nb": {
+            "alpha": 0.2537815508265665
+          },
+          "lr": {
+            "C": 1.256104370001356
+          },
+          "svm": {
+            "C": 0.12561043700013558
+          }
+        }
+      },
+      "metrics": {
+        "macro_f1": 0.6286,
+        "accuracy": 0.7517,
+        "per_class": {
+          "negatif": {
+            "precision": 0.84,
+            "recall": 0.6896,
+            "f1": 0.7574,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1622,
+            "recall": 0.5369,
+            "f1": 0.2491,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9484,
+            "recall": 0.8196,
+            "f1": 0.8793,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            5381,
+            2093,
+            329
+          ],
+          [
+            416,
+            676,
+            167
+          ],
+          [
+            609,
+            1399,
+            9121
+          ]
+        ]
+      },
+      "notes": "Bagian 2",
+      "fit_seconds": 66.75,
+      "infer_ms_per_doc": 0.0057,
+      "n_train": 94224,
+      "n_features": 106057
+    },
+    {
+      "variant": "kandidat|prep=normalisasi|cl=tanpa|bobot=seimbang|random_forest",
+      "split": "val",
+      "params": {
+        "konfigurasi": {
+          "prep": "normalisasi",
+          "cl": "tanpa",
+          "bobot": "seimbang"
+        },
+        "jenis": "homogen",
+        "base_params": {
+          "random_forest": {
+            "max_features": "sqrt",
+            "max_samples": 0.9019582847154244,
+            "min_samples_leaf": 5
+          }
+        }
+      },
+      "metrics": {
+        "macro_f1": 0.6153,
+        "accuracy": 0.7683,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7582,
+            "recall": 0.7787,
+            "f1": 0.7683,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1781,
+            "recall": 0.2979,
+            "f1": 0.2229,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.8997,
+            "recall": 0.8142,
+            "f1": 0.8548,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6076,
+            924,
+            803
+          ],
+          [
+            677,
+            375,
+            207
+          ],
+          [
+            1261,
+            807,
+            9061
+          ]
+        ]
+      },
+      "notes": "Bagian 2",
+      "fit_seconds": 25.94,
+      "infer_ms_per_doc": 0.0514,
+      "n_train": 94224,
+      "n_features": 106057
+    },
+    {
+      "variant": "kandidat|prep=normalisasi|cl=tanpa|bobot=seimbang|lightgbm",
+      "split": "val",
+      "params": {
+        "konfigurasi": {
+          "prep": "normalisasi",
+          "cl": "tanpa",
+          "bobot": "seimbang"
+        },
+        "jenis": "homogen",
+        "base_params": {
+          "lightgbm": {
+            "colsample_bytree": 0.5963810364944587,
+            "learning_rate": 0.07447367289061518,
+            "min_child_samples": 12,
+            "num_leaves": 102
+          }
+        }
+      },
+      "metrics": {
+        "macro_f1": 0.6304,
+        "accuracy": 0.7969,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7898,
+            "recall": 0.8102,
+            "f1": 0.7998,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1746,
+            "recall": 0.2637,
+            "f1": 0.2101,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9176,
+            "recall": 0.848,
+            "f1": 0.8814,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6322,
+            876,
+            605
+          ],
+          [
+            685,
+            332,
+            242
+          ],
+          [
+            998,
+            694,
+            9437
+          ]
+        ]
+      },
+      "notes": "Bagian 2",
+      "fit_seconds": 333.29,
+      "infer_ms_per_doc": 0.5818,
+      "n_train": 94224,
+      "n_features": 106057
+    },
+    {
+      "variant": "kandidat|prep=normalisasi|cl=tanpa|bobot=seimbang|soft_voting_semua",
+      "split": "val",
+      "params": {
+        "konfigurasi": {
+          "prep": "normalisasi",
+          "cl": "tanpa",
+          "bobot": "seimbang"
+        },
+        "jenis": "heterogen",
+        "base_params": {
+          "nb": {
+            "alpha": 0.2537815508265665
+          },
+          "lr": {
+            "C": 1.256104370001356
+          },
+          "svm": {
+            "C": 0.12561043700013558
+          },
+          "random_forest": {
+            "max_features": "sqrt",
+            "max_samples": 0.9019582847154244,
+            "min_samples_leaf": 5
+          },
+          "lightgbm": {
+            "colsample_bytree": 0.5963810364944587,
+            "learning_rate": 0.07447367289061518,
+            "min_child_samples": 12,
+            "num_leaves": 102
+          }
+        }
+      },
+      "metrics": {
+        "macro_f1": 0.6422,
+        "accuracy": 0.7934,
+        "per_class": {
+          "negatif": {
+            "precision": 0.8037,
+            "recall": 0.8056,
+            "f1": 0.8047,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1805,
+            "recall": 0.3527,
+            "f1": 0.2388,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9374,
+            "recall": 0.8348,
+            "f1": 0.8831,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6286,
+            1096,
+            421
+          ],
+          [
+            616,
+            444,
+            199
+          ],
+          [
+            919,
+            920,
+            9290
+          ]
+        ]
+      },
+      "notes": "Bagian 2",
+      "fit_seconds": 390.51,
+      "infer_ms_per_doc": 0.6372,
+      "n_train": 94224,
+      "n_features": 106057
+    },
+    {
+      "variant": "kandidat|prep=normalisasi|cl=cl|bobot=seimbang|nb",
+      "split": "val",
+      "params": {
+        "konfigurasi": {
+          "prep": "normalisasi",
+          "cl": "cl",
+          "bobot": "seimbang"
+        },
+        "jenis": "tunggal",
+        "base_params": {
+          "nb": {
+            "alpha": 0.2801635158716261
+          }
+        }
+      },
+      "metrics": {
+        "macro_f1": 0.6174,
+        "accuracy": 0.7514,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7823,
+            "recall": 0.8019,
+            "f1": 0.792,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1456,
+            "recall": 0.3995,
+            "f1": 0.2135,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9625,
+            "recall": 0.7558,
+            "f1": 0.8467,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6257,
+            1340,
+            206
+          ],
+          [
+            634,
+            503,
+            122
+          ],
+          [
+            1107,
+            1611,
+            8411
+          ]
+        ]
+      },
+      "notes": "Bagian 2",
+      "fit_seconds": 0.2,
+      "infer_ms_per_doc": 0.0002,
+      "n_train": 79773,
+      "n_features": 88622
+    },
+    {
+      "variant": "kandidat|prep=normalisasi|cl=cl|bobot=seimbang|lr",
+      "split": "val",
+      "params": {
+        "konfigurasi": {
+          "prep": "normalisasi",
+          "cl": "cl",
+          "bobot": "seimbang"
+        },
+        "jenis": "tunggal",
+        "base_params": {
+          "lr": {
+            "C": 8.471801418819979
+          }
+        }
+      },
+      "metrics": {
+        "macro_f1": 0.6416,
+        "accuracy": 0.7995,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7956,
+            "recall": 0.8289,
+            "f1": 0.8119,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1836,
+            "recall": 0.3122,
+            "f1": 0.2312,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9356,
+            "recall": 0.8339,
+            "f1": 0.8818,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6468,
+            901,
+            434
+          ],
+          [
+            661,
+            393,
+            205
+          ],
+          [
+            1001,
+            847,
+            9281
+          ]
+        ]
+      },
+      "notes": "Bagian 2",
+      "fit_seconds": 14.12,
+      "infer_ms_per_doc": 0.0004,
+      "n_train": 79773,
+      "n_features": 88622
+    },
+    {
+      "variant": "kandidat|prep=normalisasi|cl=cl|bobot=seimbang|svm",
+      "split": "val",
+      "params": {
+        "konfigurasi": {
+          "prep": "normalisasi",
+          "cl": "cl",
+          "bobot": "seimbang"
+        },
+        "jenis": "tunggal",
+        "base_params": {
+          "svm": {
+            "C": 0.2801635158716261
+          }
+        }
+      },
+      "metrics": {
+        "macro_f1": 0.6413,
+        "accuracy": 0.7916,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7984,
+            "recall": 0.8138,
+            "f1": 0.806,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1797,
+            "recall": 0.3535,
+            "f1": 0.2383,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9413,
+            "recall": 0.8257,
+            "f1": 0.8797,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6350,
+            1062,
+            391
+          ],
+          [
+            632,
+            445,
+            182
+          ],
+          [
+            971,
+            969,
+            9189
+          ]
+        ]
+      },
+      "notes": "Bagian 2",
+      "fit_seconds": 2.45,
+      "infer_ms_per_doc": 0.0002,
+      "n_train": 79773,
+      "n_features": 88622
+    },
+    {
+      "variant": "kandidat|prep=normalisasi|cl=cl|bobot=seimbang|hard_voting",
+      "split": "val",
+      "params": {
+        "konfigurasi": {
+          "prep": "normalisasi",
+          "cl": "cl",
+          "bobot": "seimbang"
+        },
+        "jenis": "heterogen",
+        "base_params": {
+          "nb": {
+            "alpha": 0.2801635158716261
+          },
+          "lr": {
+            "C": 8.471801418819979
+          },
+          "svm": {
+            "C": 0.2801635158716261
+          }
+        }
+      },
+      "metrics": {
+        "macro_f1": 0.6421,
+        "accuracy": 0.7942,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7943,
+            "recall": 0.8237,
+            "f1": 0.8087,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1818,
+            "recall": 0.3423,
+            "f1": 0.2375,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9434,
+            "recall": 0.8247,
+            "f1": 0.88,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6427,
+            1007,
+            369
+          ],
+          [
+            646,
+            431,
+            182
+          ],
+          [
+            1018,
+            933,
+            9178
+          ]
+        ]
+      },
+      "notes": "Bagian 2",
+      "fit_seconds": 16.85,
+      "infer_ms_per_doc": 0.0051,
+      "n_train": 79773,
+      "n_features": 88622
+    },
+    {
+      "variant": "kandidat|prep=normalisasi|cl=cl|bobot=seimbang|soft_voting",
+      "split": "val",
+      "params": {
+        "konfigurasi": {
+          "prep": "normalisasi",
+          "cl": "cl",
+          "bobot": "seimbang"
+        },
+        "jenis": "heterogen",
+        "base_params": {
+          "nb": {
+            "alpha": 0.2801635158716261
+          },
+          "lr": {
+            "C": 8.471801418819979
+          },
+          "svm": {
+            "C": 0.2801635158716261
+          }
+        }
+      },
+      "metrics": {
+        "macro_f1": 0.6402,
+        "accuracy": 0.7848,
+        "per_class": {
+          "negatif": {
+            "precision": 0.8029,
+            "recall": 0.8069,
+            "f1": 0.8049,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1735,
+            "recall": 0.3852,
+            "f1": 0.2393,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9487,
+            "recall": 0.8144,
+            "f1": 0.8765,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6296,
+            1185,
+            322
+          ],
+          [
+            606,
+            485,
+            168
+          ],
+          [
+            940,
+            1125,
+            9064
+          ]
+        ]
+      },
+      "notes": "Bagian 2",
+      "fit_seconds": 24.25,
+      "infer_ms_per_doc": 0.0065,
+      "n_train": 79773,
+      "n_features": 88622
+    },
+    {
+      "variant": "kandidat|prep=normalisasi|cl=cl|bobot=seimbang|soft_voting_berbobot",
+      "split": "val",
+      "params": {
+        "konfigurasi": {
+          "prep": "normalisasi",
+          "cl": "cl",
+          "bobot": "seimbang"
+        },
+        "jenis": "heterogen",
+        "base_params": {
+          "nb": {
+            "alpha": 0.2801635158716261
+          },
+          "lr": {
+            "C": 8.471801418819979
+          },
+          "svm": {
+            "C": 0.2801635158716261
+          }
+        },
+        "bobot_nb_lr_svm": [
+          0.2,
+          0.8,
+          0.0
+        ]
+      },
+      "metrics": {
+        "macro_f1": 0.6428,
+        "accuracy": 0.7989,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7955,
+            "recall": 0.8313,
+            "f1": 0.813,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1846,
+            "recall": 0.3209,
+            "f1": 0.2344,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9383,
+            "recall": 0.8303,
+            "f1": 0.881,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6487,
+            908,
+            408
+          ],
+          [
+            655,
+            404,
+            200
+          ],
+          [
+            1013,
+            876,
+            9240
+          ]
+        ]
+      },
+      "notes": "Bagian 2",
+      "fit_seconds": 24.21,
+      "infer_ms_per_doc": 0.0057,
+      "n_train": 79773,
+      "n_features": 88622
+    },
+    {
+      "variant": "kandidat|prep=normalisasi|cl=cl|bobot=seimbang|stacking",
+      "split": "val",
+      "params": {
+        "konfigurasi": {
+          "prep": "normalisasi",
+          "cl": "cl",
+          "bobot": "seimbang"
+        },
+        "jenis": "heterogen",
+        "base_params": {
+          "nb": {
+            "alpha": 0.2801635158716261
+          },
+          "lr": {
+            "C": 8.471801418819979
+          },
+          "svm": {
+            "C": 0.2801635158716261
+          }
+        }
+      },
+      "metrics": {
+        "macro_f1": 0.6305,
+        "accuracy": 0.7552,
+        "per_class": {
+          "negatif": {
+            "precision": 0.8293,
+            "recall": 0.7246,
+            "f1": 0.7734,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1607,
+            "recall": 0.5115,
+            "f1": 0.2445,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9557,
+            "recall": 0.8042,
+            "f1": 0.8734,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            5654,
+            1885,
+            264
+          ],
+          [
+            464,
+            644,
+            151
+          ],
+          [
+            700,
+            1479,
+            8950
+          ]
+        ]
+      },
+      "notes": "Bagian 2",
+      "fit_seconds": 51.56,
+      "infer_ms_per_doc": 0.0041,
+      "n_train": 79773,
+      "n_features": 88622
+    },
+    {
+      "variant": "kandidat|prep=normalisasi|cl=cl|bobot=seimbang|random_forest",
+      "split": "val",
+      "params": {
+        "konfigurasi": {
+          "prep": "normalisasi",
+          "cl": "cl",
+          "bobot": "seimbang"
+        },
+        "jenis": "homogen",
+        "base_params": {
+          "random_forest": {
+            "max_features": "sqrt",
+            "max_samples": 0.7948001406933319,
+            "min_samples_leaf": 3
+          }
+        }
+      },
+      "metrics": {
+        "macro_f1": 0.6176,
+        "accuracy": 0.7665,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7537,
+            "recall": 0.7985,
+            "f1": 0.7755,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1751,
+            "recall": 0.3169,
+            "f1": 0.2256,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9172,
+            "recall": 0.7949,
+            "f1": 0.8516,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6231,
+            951,
+            621
+          ],
+          [
+            682,
+            399,
+            178
+          ],
+          [
+            1354,
+            929,
+            8846
+          ]
+        ]
+      },
+      "notes": "Bagian 2",
+      "fit_seconds": 27.97,
+      "infer_ms_per_doc": 0.0552,
+      "n_train": 79773,
+      "n_features": 88622
+    },
+    {
+      "variant": "kandidat|prep=normalisasi|cl=cl|bobot=seimbang|lightgbm",
+      "split": "val",
+      "params": {
+        "konfigurasi": {
+          "prep": "normalisasi",
+          "cl": "cl",
+          "bobot": "seimbang"
+        },
+        "jenis": "homogen",
+        "base_params": {
+          "lightgbm": {
+            "colsample_bytree": 0.3683704798044687,
+            "learning_rate": 0.14499541897465393,
+            "min_child_samples": 11,
+            "num_leaves": 58
+          }
+        }
+      },
+      "metrics": {
+        "macro_f1": 0.6343,
+        "accuracy": 0.7969,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7926,
+            "recall": 0.8192,
+            "f1": 0.8056,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1751,
+            "recall": 0.2836,
+            "f1": 0.2165,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9261,
+            "recall": 0.8394,
+            "f1": 0.8807,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6392,
+            890,
+            521
+          ],
+          [
+            678,
+            357,
+            224
+          ],
+          [
+            995,
+            792,
+            9342
+          ]
+        ]
+      },
+      "notes": "Bagian 2",
+      "fit_seconds": 162.7,
+      "infer_ms_per_doc": 0.0805,
+      "n_train": 79773,
+      "n_features": 88622
+    },
+    {
+      "variant": "kandidat|prep=normalisasi|cl=cl|bobot=seimbang|soft_voting_semua",
+      "split": "val",
+      "params": {
+        "konfigurasi": {
+          "prep": "normalisasi",
+          "cl": "cl",
+          "bobot": "seimbang"
+        },
+        "jenis": "heterogen",
+        "base_params": {
+          "nb": {
+            "alpha": 0.2801635158716261
+          },
+          "lr": {
+            "C": 8.471801418819979
+          },
+          "svm": {
+            "C": 0.2801635158716261
+          },
+          "random_forest": {
+            "max_features": "sqrt",
+            "max_samples": 0.7948001406933319,
+            "min_samples_leaf": 3
+          },
+          "lightgbm": {
+            "colsample_bytree": 0.3683704798044687,
+            "learning_rate": 0.14499541897465393,
+            "min_child_samples": 11,
+            "num_leaves": 58
+          }
+        }
+      },
+      "metrics": {
+        "macro_f1": 0.6405,
+        "accuracy": 0.7916,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7996,
+            "recall": 0.8187,
+            "f1": 0.809,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1756,
+            "recall": 0.3479,
+            "f1": 0.2334,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9434,
+            "recall": 0.8229,
+            "f1": 0.8791,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6388,
+            1046,
+            369
+          ],
+          [
+            641,
+            438,
+            180
+          ],
+          [
+            960,
+            1011,
+            9158
+          ]
+        ]
+      },
+      "notes": "Bagian 2",
+      "fit_seconds": 217.98,
+      "infer_ms_per_doc": 0.1401,
+      "n_train": 79773,
+      "n_features": 88622
+    },
+    {
+      "variant": "s0_baseline",
+      "split": "test",
+      "params": {
+        "model": "C.make_baseline()",
+        "kolom": "text_std",
+        "dikunci_pada": "2026-12-14T19:05:52"
+      },
+      "metrics": {
+        "macro_f1": 0.5806,
+        "accuracy": 0.8387,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7764,
+            "recall": 0.8912,
+            "f1": 0.8298,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.2308,
+            "recall": 0.0095,
+            "f1": 0.0183,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.8914,
+            "recall": 0.8957,
+            "f1": 0.8936,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6954,
+            18,
+            831
+          ],
+          [
+            864,
+            12,
+            383
+          ],
+          [
+            1139,
+            22,
+            9968
+          ]
+        ]
+      },
+      "notes": "evaluasi akhir sekali; acuan S0, dilatih pada seluruh train; dipakai Streamlit: FINAL",
+      "n": 20191
+    },
+    {
+      "variant": "single_lr",
+      "split": "test",
+      "params": {
+        "konfigurasi": "prep=normalisasi|cl=tanpa|bobot=seimbang",
+        "model": "lr",
+        "macro_f1_val": 0.6421,
+        "hyperparameter": {
+          "C": 1.256104370001356
+        },
+        "dikunci_pada": "2026-12-14T19:05:52"
+      },
+      "metrics": {
+        "macro_f1": 0.635,
+        "accuracy": 0.7939,
+        "per_class": {
+          "negatif": {
+            "precision": 0.8022,
+            "recall": 0.7956,
+            "f1": 0.7989,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1662,
+            "recall": 0.3129,
+            "f1": 0.2171,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9351,
+            "recall": 0.8472,
+            "f1": 0.889,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6208,
+            1161,
+            434
+          ],
+          [
+            645,
+            394,
+            220
+          ],
+          [
+            886,
+            815,
+            9428
+          ]
+        ]
+      },
+      "notes": "evaluasi akhir sekali; model tunggal dengan macro-F1 val tertinggi; dipakai Streamlit: FINAL",
+      "n": 20191
+    },
+    {
+      "variant": "final_soft_voting_berbobot",
+      "split": "test",
+      "params": {
+        "konfigurasi": "prep=normalisasi|cl=cl|bobot=seimbang",
+        "model": "soft_voting_berbobot",
+        "macro_f1_val": 0.6428,
+        "base_params": {
+          "nb": {
+            "alpha": 0.2801635158716261
+          },
+          "lr": {
+            "C": 8.471801418819979
+          },
+          "svm": {
+            "C": 0.2801635158716261
+          }
+        },
+        "dikunci_pada": "2026-12-14T19:05:52"
+      },
+      "metrics": {
+        "macro_f1": 0.6391,
+        "accuracy": 0.7969,
+        "per_class": {
+          "negatif": {
+            "precision": 0.7947,
+            "recall": 0.8235,
+            "f1": 0.8089,
+            "support": 7803
+          },
+          "netral": {
+            "precision": 0.1742,
+            "recall": 0.3145,
+            "f1": 0.2242,
+            "support": 1259
+          },
+          "positif": {
+            "precision": 0.9426,
+            "recall": 0.8328,
+            "f1": 0.8843,
+            "support": 11129
+          }
+        },
+        "confusion_matrix": [
+          [
+            6426,
+            1000,
+            377
+          ],
+          [
+            676,
+            396,
+            187
+          ],
+          [
+            984,
+            877,
+            9268
+          ]
+        ]
+      },
+      "notes": "evaluasi akhir sekali; ensemble dengan macro-F1 val tertinggi; dipakai Streamlit: FINAL",
+      "n": 20191
+    },
+    {
+      "variant": "s0_baseline_label_manual",
+      "split": "test",
+      "params": {
+        "label_manual": "suara terbanyak anotator, label_final bila diisi"
+      },
+      "metrics": {
+        "macro_f1": 0.5708,
+        "accuracy": 0.82,
+        "per_class": {
+          "negatif": {
+            "precision": 0.9123,
+            "recall": 0.9123,
+            "f1": 0.9123,
+            "support": 57
+          },
+          "netral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 11
+          },
+          "positif": {
+            "precision": 0.6977,
+            "recall": 0.9375,
+            "f1": 0.8,
+            "support": 32
+          }
+        },
+        "confusion_matrix": [
+          [
+            52,
+            0,
+            5
+          ],
+          [
+            3,
+            0,
+            8
+          ],
+          [
+            2,
+            0,
+            30
+          ]
+        ]
+      },
+      "notes": "evaluasi tambahan terhadap label manusia",
+      "n": 100
+    },
+    {
+      "variant": "single_lr_label_manual",
+      "split": "test",
+      "params": {
+        "label_manual": "suara terbanyak anotator, label_final bila diisi"
+      },
+      "metrics": {
+        "macro_f1": 0.6608,
+        "accuracy": 0.77,
+        "per_class": {
+          "negatif": {
+            "precision": 0.9362,
+            "recall": 0.7719,
+            "f1": 0.8462,
+            "support": 57
+          },
+          "netral": {
+            "precision": 0.2667,
+            "recall": 0.3636,
+            "f1": 0.3077,
+            "support": 11
+          },
+          "positif": {
+            "precision": 0.7632,
+            "recall": 0.9062,
+            "f1": 0.8286,
+            "support": 32
+          }
+        },
+        "confusion_matrix": [
+          [
+            44,
+            10,
+            3
+          ],
+          [
+            1,
+            4,
+            6
+          ],
+          [
+            2,
+            1,
+            29
+          ]
+        ]
+      },
+      "notes": "evaluasi tambahan terhadap label manusia",
+      "n": 100
+    },
+    {
+      "variant": "final_soft_voting_berbobot_label_manual",
+      "split": "test",
+      "params": {
+        "label_manual": "suara terbanyak anotator, label_final bila diisi"
+      },
+      "metrics": {
+        "macro_f1": 0.6286,
+        "accuracy": 0.78,
+        "per_class": {
+          "negatif": {
+            "precision": 0.94,
+            "recall": 0.8246,
+            "f1": 0.8785,
+            "support": 57
+          },
+          "netral": {
+            "precision": 0.1538,
+            "recall": 0.1818,
+            "f1": 0.1667,
+            "support": 11
+          },
+          "positif": {
+            "precision": 0.7838,
+            "recall": 0.9062,
+            "f1": 0.8406,
+            "support": 32
+          }
+        },
+        "confusion_matrix": [
+          [
+            47,
+            9,
+            1
+          ],
+          [
+            2,
+            2,
+            7
+          ],
+          [
+            1,
+            2,
+            29
+          ]
+        ]
+      },
+      "notes": "evaluasi tambahan terhadap label manusia",
+      "n": 100
+    }
+  ],
+  "updated": "2026-12-14T19:06:04"
+}

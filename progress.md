@@ -1,8 +1,8 @@
 # Progres Final Project Data Mining Kelompok 1
 
 **Topik:** Analisis sentimen tiga kelas dan analisis topik ulasan aplikasi Gojek berbahasa Indonesia dengan ensemble learning
-**Status per:** 14 Desember 2026
-**Metrik utama:** macro-F1 pada data validasi (`val`). Data uji (`test`) belum dipakai untuk mengevaluasi model mana pun dan baru akan dipakai satu kali di Skenario S6.
+**Status per:** 15 Desember 2026
+**Metrik utama:** macro-F1. Semua pemilihan memakai data validasi (`val`). Data uji (`test`) dipakai satu kali di Skenario S6 untuk evaluasi akhir, setelah pilihan model dikunci.
 
 ## 1. Ringkasan
 
@@ -14,7 +14,7 @@
 | S3 Representasi fitur | Rynofaldi | Selesai dijalankan | macro-F1 0,5803 (IndoBERT), setara TF-IDF |
 | S4 Analisis topik | Zikri | Selesai dijalankan | NMF K = 5, coherence C_v 0,598, diversity 0,94 |
 | S5 Algoritma dan tuning | Fakhri | Selesai dijalankan | macro-F1 0,6322 (Logistic Regression tuned) |
-| S6 Ensemble dan evaluasi akhir | Dapunta | Belum dimulai; hasil S0 sampai S5 sudah ada di dataset Kaggle versi 5 | |
+| S6 Ensemble dan evaluasi akhir | Dapunta | Selesai dijalankan | macro-F1 0,6428 (soft voting berbobot); test 0,6391, model tunggal terbaik 0,6350, S0 0,5806 |
 
 ## 2. Desain eksperimen
 
@@ -64,7 +64,7 @@ TF-IDF, FastText (rata-rata vektor kata), dan embedding IndoBERT tanpa fine-tuni
 
 - Macro-F1: IndoBERT 0,5803, TF-IDF 0,5747, FastText 0,5494.
 - Uji bootstrap menunjukkan IndoBERT tidak lebih baik secara bermakna daripada TF-IDF pada teks yang sama. FastText lebih buruk secara bermakna.
-- IndoBERT sekitar 77 kali lebih lambat saat inferensi dan membutuhkan GPU, sehingga TF-IDF tetap dipilih untuk aplikasi.
+- IndoBERT sekitar 80 kali lebih lambat saat inferensi dan membutuhkan GPU, sehingga TF-IDF tetap dipilih untuk aplikasi.
 
 ### S4 Analisis topik (Zikri)
 
@@ -101,16 +101,16 @@ Tuning memilih `class_weight="balanced"` untuk Logistic Regression dan SVM, seja
 1. **Kelas netral adalah masalah utama.** Semua model tanpa penanganan khusus hampir tidak pernah menebak kelas netral.
 2. **Dua penyebabnya sudah teridentifikasi dan terukur.** Penyebab pertama adalah ketidakseimbangan kelas (S2 dan S5: class weight menaikkan macro-F1 hingga sekitar 0,64). Penyebab kedua adalah label rating yang tidak sesuai isi, terutama pada bintang 3 (S1: anotasi manusia dan confident learning menaikkan macro-F1 menjadi 0,6159).
 3. **Representasi yang lebih berat belum memberi keuntungan.** Embedding IndoBERT tanpa fine-tuning setara dengan TF-IDF, tetapi jauh lebih lambat.
-4. Karena kedua penyebab di atas berbeda sifatnya, keduanya dapat digabung di S6.
+4. **Menggabungkan semua temuan terbaik tidak otomatis memberi hasil terbaik.** Di S6, gabungan normalisasi, confident learning, dan bobot seimbang (0,6396) berada di bawah normalisasi dan bobot seimbang saja (0,6421), karena confident learning dan bobot seimbang sama-sama memperbaiki kelas netral.
+5. **Ensemble unggul tipis, tetapi tidak bermakna.** Ensemble terbaik (soft voting berbobot) lebih tinggi daripada model tunggal terbaik di `val` (+0,0007) dan di `test` (+0,0043), tetapi selang kepercayaan 95% bootstrap selisihnya memuat 0. Keduanya jauh lebih baik daripada S0 di `test` (sekitar +0,055 sampai +0,059).
 
 ## 6. Langkah berikutnya
 
-1. S6 menggabungkan konfigurasi terbaik (preprocessing ringan, class weight, pembersihan label, dan model hasil tuning) dalam voting dan stacking, lalu mengevaluasi model final satu kali pada data uji, termasuk pada 100 ulasan berlabel manusia.
-2. Model final dipakai di prototipe Streamlit, termasuk uji ke ulasan aplikasi sejenis.
-3. Laporan disusun.
+1. Model final dipakai di prototipe Streamlit, termasuk uji ke ulasan aplikasi sejenis.
+2. Laporan disusun.
 
 ## 7. Catatan metodologi
 
-- Semua pemilihan konfigurasi memakai `val`. Data `test` hanya dibuka di S1 untuk membaca teks yang dianotasi, tanpa melatih atau memilih model.
+- Semua pemilihan konfigurasi memakai `val`. Data `test` hanya dibuka di S1 untuk membaca teks yang dianotasi, tanpa melatih atau memilih model, dan di S6 satu kali untuk evaluasi akhir setelah pilihan dikunci.
 - Karena konfigurasi terbaik di S2 dan S5 dipilih dan dilaporkan pada `val` yang sama, angka terbaiknya sedikit optimistis. Karena itu angka akhir proyek adalah hasil S6 pada `test`.
 - Seluruh kode, data beku, dan hasil tersedia di repositori GitHub kelompok dan notebook Kaggle masing-masing skenario.

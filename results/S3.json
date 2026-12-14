@@ -55,8 +55,8 @@
       },
       "notes": "Waktu inferensi dihitung dari teks yang sudah dipreproses (tanpa normalisasi dan stemming Sastrawi). fit_seconds = LR.fit saja. Waktu inferensi: 1.000 ulasan val acak (seed 42), setelah pemanasan 16 ulasan.",
       "n_features": 85769,
-      "fit_seconds": 15.94,
-      "infer_ms_per_doc": 0.05
+      "fit_seconds": 16.03,
+      "infer_ms_per_doc": 0.052
     },
     {
       "variant": "indobert",
@@ -109,8 +109,8 @@
       },
       "notes": "Perangkat: cuda. Waktu inferensi diukur dengan batch 64 (throughput), bukan latensi satu ulasan. fit_seconds = LR.fit saja. Waktu inferensi: 1.000 ulasan val acak (seed 42), setelah pemanasan 16 ulasan.",
       "n_features": 768,
-      "fit_seconds": 54.36,
-      "infer_ms_per_doc": 4.428
+      "fit_seconds": 54.3,
+      "infer_ms_per_doc": 4.153
     },
     {
       "variant": "fasttext",
@@ -162,11 +162,11 @@
           ]
         ]
       },
-      "notes": "Perangkat: cpu. Teks vektor nol: train 0.01%, val 0.01%. Waktu muat model 78 dtk tidak masuk infer_ms_per_doc. fit_seconds = LR.fit saja. Waktu inferensi: 1.000 ulasan val acak (seed 42), setelah pemanasan 16 ulasan.",
+      "notes": "Perangkat: cpu. Teks vektor nol: train 0.01%, val 0.01%. Waktu muat model 71 dtk tidak masuk infer_ms_per_doc. fit_seconds = LR.fit saja. Waktu inferensi: 1.000 ulasan val acak (seed 42), setelah pemanasan 16 ulasan.",
       "n_features": 300,
-      "fit_seconds": 15.25,
-      "infer_ms_per_doc": 0.074
+      "fit_seconds": 15.14,
+      "infer_ms_per_doc": 0.06
     }
   ],
-  "updated": "2026-12-09T09:40:13"
+  "updated": "2026-12-14T14:30:01"
 }
