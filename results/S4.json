@@ -3,258 +3,274 @@
   "variants": [
     {
       "variant": "lda_k5",
-      "split": "train",
+      "split": "all",
       "params": {
         "k": 5,
         "top_n": 10,
         "min_df": 5,
         "max_df": 0.5,
-        "stopword_topik": 26,
+        "stopword_topik": 27,
         "learning_method": "online",
         "max_iter": 10
       },
       "metrics": {
-        "coherence_cv": 0.5464,
-        "diversity": 0.92
+        "coherence_cv": 0.5327,
+        "diversity": 0.96
       },
       "notes": "",
-      "fit_seconds": 90.42,
+      "fit_seconds": 115.39,
       "n_iter": 10
     },
     {
       "variant": "lda_k10",
-      "split": "train",
+      "split": "all",
       "params": {
         "k": 10,
         "top_n": 10,
         "min_df": 5,
         "max_df": 0.5,
-        "stopword_topik": 26,
+        "stopword_topik": 27,
         "learning_method": "online",
         "max_iter": 10
       },
       "metrics": {
-        "coherence_cv": 0.5221,
-        "diversity": 0.93
+        "coherence_cv": 0.5172,
+        "diversity": 0.91
       },
       "notes": "",
-      "fit_seconds": 97.22,
+      "fit_seconds": 118.21,
       "n_iter": 10
     },
     {
       "variant": "lda_k15",
-      "split": "train",
+      "split": "all",
       "params": {
         "k": 15,
         "top_n": 10,
         "min_df": 5,
         "max_df": 0.5,
-        "stopword_topik": 26,
+        "stopword_topik": 27,
         "learning_method": "online",
         "max_iter": 10
       },
       "metrics": {
-        "coherence_cv": 0.5399,
-        "diversity": 0.92
+        "coherence_cv": 0.5206,
+        "diversity": 0.8933
       },
       "notes": "",
-      "fit_seconds": 100.85,
+      "fit_seconds": 126.01,
       "n_iter": 10
     },
     {
       "variant": "lda_k20",
-      "split": "train",
+      "split": "all",
       "params": {
         "k": 20,
         "top_n": 10,
         "min_df": 5,
         "max_df": 0.5,
-        "stopword_topik": 26,
+        "stopword_topik": 27,
         "learning_method": "online",
         "max_iter": 10
       },
       "metrics": {
-        "coherence_cv": 0.4998,
-        "diversity": 0.905
+        "coherence_cv": 0.5149,
+        "diversity": 0.935
       },
       "notes": "",
-      "fit_seconds": 104.67,
+      "fit_seconds": 133.63,
       "n_iter": 10
     },
     {
       "variant": "lda_k25",
-      "split": "train",
+      "split": "all",
       "params": {
         "k": 25,
         "top_n": 10,
         "min_df": 5,
         "max_df": 0.5,
-        "stopword_topik": 26,
+        "stopword_topik": 27,
+        "learning_method": "online",
+        "max_iter": 10
+      },
+      "metrics": {
+        "coherence_cv": 0.4686,
+        "diversity": 0.94
+      },
+      "notes": "",
+      "fit_seconds": 139.52,
+      "n_iter": 10
+    },
+    {
+      "variant": "lda_k30",
+      "split": "all",
+      "params": {
+        "k": 30,
+        "top_n": 10,
+        "min_df": 5,
+        "max_df": 0.5,
+        "stopword_topik": 27,
         "learning_method": "online",
         "max_iter": 10
       },
       "metrics": {
         "coherence_cv": 0.4784,
-        "diversity": 0.888
+        "diversity": 0.92
       },
       "notes": "",
-      "fit_seconds": 112.34,
-      "n_iter": 10
-    },
-    {
-      "variant": "lda_k30",
-      "split": "train",
-      "params": {
-        "k": 30,
-        "top_n": 10,
-        "min_df": 5,
-        "max_df": 0.5,
-        "stopword_topik": 26,
-        "learning_method": "online",
-        "max_iter": 10
-      },
-      "metrics": {
-        "coherence_cv": 0.4843,
-        "diversity": 0.9267
-      },
-      "notes": "",
-      "fit_seconds": 114.15,
+      "fit_seconds": 150.15,
       "n_iter": 10
     },
     {
       "variant": "nmf_k10",
-      "split": "train",
+      "split": "all",
       "params": {
         "k": 10,
         "top_n": 10,
         "min_df": 5,
         "max_df": 0.5,
-        "stopword_topik": 26,
+        "stopword_topik": 27,
         "init": "nndsvd",
         "max_iter": 1000
       },
       "metrics": {
-        "coherence_cv": 0.5698,
-        "diversity": 0.76
+        "coherence_cv": 0.565,
+        "diversity": 0.74
       },
       "notes": "",
-      "fit_seconds": 2.08,
+      "fit_seconds": 2.82,
       "n_iter": 43
     },
     {
       "variant": "nmf_k15",
-      "split": "train",
+      "split": "all",
       "params": {
         "k": 15,
         "top_n": 10,
         "min_df": 5,
         "max_df": 0.5,
-        "stopword_topik": 26,
+        "stopword_topik": 27,
         "init": "nndsvd",
         "max_iter": 1000
       },
       "metrics": {
-        "coherence_cv": 0.5938,
+        "coherence_cv": 0.5922,
         "diversity": 0.74
       },
       "notes": "",
-      "fit_seconds": 5.78,
-      "n_iter": 86
+      "fit_seconds": 4.79,
+      "n_iter": 46
     },
     {
       "variant": "nmf_k20",
-      "split": "train",
+      "split": "all",
       "params": {
         "k": 20,
         "top_n": 10,
         "min_df": 5,
         "max_df": 0.5,
-        "stopword_topik": 26,
+        "stopword_topik": 27,
         "init": "nndsvd",
         "max_iter": 1000
       },
       "metrics": {
-        "coherence_cv": 0.5854,
-        "diversity": 0.685
+        "coherence_cv": 0.5823,
+        "diversity": 0.7
       },
       "notes": "",
-      "fit_seconds": 38.03,
-      "n_iter": 402
+      "fit_seconds": 26.47,
+      "n_iter": 205
     },
     {
       "variant": "nmf_k25",
-      "split": "train",
+      "split": "all",
       "params": {
         "k": 25,
         "top_n": 10,
         "min_df": 5,
         "max_df": 0.5,
-        "stopword_topik": 26,
+        "stopword_topik": 27,
         "init": "nndsvd",
         "max_iter": 1000
       },
       "metrics": {
-        "coherence_cv": 0.5706,
-        "diversity": 0.624
+        "coherence_cv": 0.5944,
+        "diversity": 0.652
       },
       "notes": "",
-      "fit_seconds": 18.54,
-      "n_iter": 111
+      "fit_seconds": 18.3,
+      "n_iter": 84
     },
     {
       "variant": "nmf_k30",
-      "split": "train",
+      "split": "all",
       "params": {
         "k": 30,
         "top_n": 10,
         "min_df": 5,
         "max_df": 0.5,
-        "stopword_topik": 26,
+        "stopword_topik": 27,
         "init": "nndsvd",
         "max_iter": 1000
       },
       "metrics": {
-        "coherence_cv": 0.5794,
-        "diversity": 0.6067
+        "coherence_cv": 0.5844,
+        "diversity": 0.63
       },
       "notes": "",
-      "fit_seconds": 10.95,
-      "n_iter": 45
+      "fit_seconds": 12.35,
+      "n_iter": 38
     },
     {
       "variant": "nmf_k5",
-      "split": "train",
+      "split": "all",
       "params": {
         "k": 5,
         "top_n": 10,
         "min_df": 5,
         "max_df": 0.5,
-        "stopword_topik": 26,
+        "stopword_topik": 27,
         "init": "nndsvd",
         "max_iter": 1000
       },
       "metrics": {
-        "coherence_cv": 0.5979,
-        "diversity": 0.94
+        "coherence_cv": 0.5987,
+        "diversity": 0.96
       },
       "notes": "terpilih",
-      "fit_seconds": 1.02,
-      "n_iter": 42,
+      "fit_seconds": 1.46,
+      "n_iter": 47,
       "stabilitas": {
-        "runs": 3,
+        "runs": 10,
         "frac": 0.9,
-        "cv_mean": 0.5955,
-        "cv_std": 0.0124,
-        "jaccard_mean": 0.7114,
+        "refit_tfidf": true,
+        "cv_mean": 0.5926,
+        "cv_std": 0.0052,
+        "jaccard_mean": 0.8355,
+        "jaccard_std": 0.2235,
         "jaccard_per_topik": [
-          0.5556,
-          0.735,
-          0.8788,
-          0.8283,
-          0.5595
+          0.8872,
+          0.7377,
+          0.8,
+          1.0,
+          0.7529
+        ],
+        "jaccard_std_per_topik": [
+          0.185,
+          0.2253,
+          0.322,
+          0.0,
+          0.3978
+        ],
+        "jaccard_min_per_topik": [
+          0.5385,
+          0.4286,
+          0.3333,
+          1.0,
+          0.1765
         ]
       }
     }
   ],
-  "updated": "2026-12-14T11:36:28"
+  "updated": "2026-12-16T09:54:13"
 }

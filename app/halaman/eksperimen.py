@@ -93,6 +93,6 @@ with tab_topik:
     st.dataframe(tp.rename(columns={"nama": "Topik", "kata_kunci": "Kata kunci", "n": "Ulasan", "pct_negatif": "% negatif",
                                     "pct_netral": "% netral", "pct_positif": "% positif"}).drop(columns="topic"),
                  hide_index=True, width="stretch")
-    T.catatan(f"{len(tp)} topik NMF dari skenario S4, dihitung pada ulasan train dengan minimal "
+    T.catatan(f"{len(tp)} topik NMF dari skenario S4, dihitung pada seluruh ulasan unik (train, val, dan test) dengan minimal "
               f"{C.MIN_WORDS_TOPIC} kata.")
     gambar("S4_sentimen_per_topik.png", "Komposisi sentimen pada setiap topik")

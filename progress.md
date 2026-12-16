@@ -12,7 +12,7 @@
 | S1 Kualitas label | Dapunta | Selesai, anotasi lengkap 5 anggota | macro-F1 0,6159 (confident learning), Fleiss' kappa 0,8571 |
 | S2 Preprocessing dan imbalance | Naufal | Selesai dijalankan | macro-F1 0,6414 (normalisasi + class weight) |
 | S3 Representasi fitur | Rynofaldi | Selesai dijalankan | macro-F1 0,5803 (IndoBERT), setara TF-IDF |
-| S4 Analisis topik | Zikri | Selesai dijalankan | NMF K = 5, coherence C_v 0,598, diversity 0,94 |
+| S4 Analisis topik | Zikri | Selesai dijalankan | NMF K = 5, coherence C_v 0,599, diversity 0,96 |
 | S5 Algoritma dan tuning | Fakhri | Selesai dijalankan | macro-F1 0,6322 (Logistic Regression tuned) |
 | S6 Ensemble dan evaluasi akhir | Dapunta | Selesai dijalankan | macro-F1 0,6428 (soft voting berbobot); test 0,6391, model tunggal terbaik 0,6350, S0 0,5806 |
 
@@ -68,21 +68,21 @@ TF-IDF, FastText (rata-rata vektor kata), dan embedding IndoBERT tanpa fine-tuni
 
 ### S4 Analisis topik (Zikri)
 
-LDA dan NMF dibandingkan pada kosakata yang sama dengan 5 sampai 30 topik, dilatih hanya pada data latih (67.330 ulasan dengan minimal 5 kata), dan dinilai dengan coherence C_v serta topic diversity.
+LDA dan NMF dibandingkan pada kosakata yang sama dengan 5 sampai 30 topik, dilatih pada seluruh ulasan unik dengan minimal 5 kata (96.201 ulasan dari train, val, dan test; label sentimen tidak dipakai saat membentuk topik), dan dinilai dengan coherence C_v serta topic diversity. Stopword khusus topik berisi 27 kata ("padahal" dan "malah" ditambahkan, "aplikasinya" dihapus karena sudah ter-stem).
 
-- NMF lebih koheren daripada LDA pada setiap jumlah topik (C_v 0,570 sampai 0,598, dibanding LDA 0,478 sampai 0,546).
-- Dengan aturan pemilihan yang ditetapkan sebelum melihat hasil (C_v tertinggi di antara varian dengan diversity minimal 0,7), terpilih **NMF dengan 5 topik** (C_v 0,598, diversity 0,94). Uji stabilitas pada tiga subsampel memberi C_v 0,596 ± 0,012.
+- NMF lebih koheren daripada LDA pada setiap jumlah topik (C_v 0,565 sampai 0,599, dibanding LDA 0,469 sampai 0,533).
+- Terpilih **NMF dengan 5 topik** (C_v 0,599, diversity 0,96), yaitu varian dengan C_v tertinggi di antara varian yang diversity-nya minimal 0,7. Perbandingan kata kunci dan contoh ulasan NMF K = 10, NMF K = 15, dan LDA K = 5 mendukung pilihan ini. Uji stabilitas pada sepuluh subsampel 90% memberi C_v 0,593 ± 0,005 dan kemiripan Jaccard topik 0,836.
 - Sentimen per topik (label rating):
 
 | Topik | Porsi ulasan | % negatif | % positif |
 |---|---|---|---|
-| GoPay, akun, dan gangguan aplikasi | 35,6% | 68,9 | 22,2 |
-| Driver dan proses pemesanan | 23,0% | 59,4 | 31,5 |
-| Harga, biaya, dan promo | 13,5% | 51,5 | 39,3 |
-| Apresiasi kemudahan dan pelayanan | 19,2% | 13,3 | 82,6 |
-| Manfaat untuk kebutuhan sehari-hari | 8,8% | 7,2 | 90,7 |
+| GoPay, akun, dan gangguan aplikasi | 34,6% | 68,5 | 22,7 |
+| Driver dan proses pemesanan | 17,4% | 62,9 | 27,9 |
+| Harga, biaya, dan promo | 18,8% | 52,5 | 38,2 |
+| Apresiasi kemudahan dan pelayanan | 20,4% | 14,8 | 80,9 |
+| Manfaat untuk kebutuhan sehari-hari | 8,7% | 8,1 | 89,8 |
 
-- Keluhan terbesar ada pada GoPay, akun, dan gangguan aplikasi, dan porsinya naik dari 32,4% (kuartal IV 2021) menjadi 40,4% (kuartal IV 2023). Apresiasi tertinggi ada pada manfaat untuk kebutuhan sehari-hari.
+- Keluhan terbesar ada pada GoPay, akun, dan gangguan aplikasi, dan porsinya naik dari 31,7% (kuartal IV 2021) menjadi 39,2% (kuartal IV 2023). Apresiasi tertinggi ada pada manfaat untuk kebutuhan sehari-hari.
 
 ### S5 Algoritma dan tuning (Fakhri)
 
